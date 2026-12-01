@@ -342,7 +342,7 @@ exports[`NewCategoryVariant snapshot 1`] = `
               class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
             >
               <label
-                class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
                 data-shrink="false"
                 for="_r_XXXX_"
                 id="_r_XXXX_-label"
@@ -350,25 +350,27 @@ exports[`NewCategoryVariant snapshot 1`] = `
                 displayName
               </label>
               <div
-                class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
+                class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
               >
                 <textarea
                   aria-describedby="_r_XXXX_-helper-text"
                   aria-invalid="false"
-                  class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
                   data-testid="displayName"
+                  disabled=""
                   id="_r_XXXX_"
                   name="displayName"
+                  readonly=""
                 />
                 <textarea
                   aria-hidden="true"
-                  class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
                   readonly=""
                   tabindex="-1"
                 />
               </div>
               <p
-                class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
                 id="_r_XXXX_-helper-text"
               >
                 Optional string used for display in the web application. Can be overwritten w/o tracking
@@ -1272,7 +1274,7 @@ exports[`NewFeature snapshot 1`] = `
               class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
             >
               <label
-                class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
                 data-shrink="false"
                 for="_r_XXXX_"
                 id="_r_XXXX_-label"
@@ -1280,25 +1282,27 @@ exports[`NewFeature snapshot 1`] = `
                 displayName
               </label>
               <div
-                class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
+                class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
               >
                 <textarea
                   aria-describedby="_r_XXXX_-helper-text"
                   aria-invalid="false"
-                  class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
                   data-testid="displayName"
+                  disabled=""
                   id="_r_XXXX_"
                   name="displayName"
+                  readonly=""
                 />
                 <textarea
                   aria-hidden="true"
-                  class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
                   readonly=""
                   tabindex="-1"
                 />
               </div>
               <p
-                class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
                 id="_r_XXXX_-helper-text"
               >
                 Optional string used for display in the web application. Can be overwritten w/o tracking
@@ -3177,7 +3181,7 @@ exports[`NewPositionalVariant snapshot 1`] = `
               class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
             >
               <label
-                class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
                 data-shrink="false"
                 for="_r_XXXX_"
                 id="_r_XXXX_-label"
@@ -3185,25 +3189,27 @@ exports[`NewPositionalVariant snapshot 1`] = `
                 displayName
               </label>
               <div
-                class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
+                class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
               >
                 <textarea
                   aria-describedby="_r_XXXX_-helper-text"
                   aria-invalid="false"
-                  class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
                   data-testid="displayName"
+                  disabled=""
                   id="_r_XXXX_"
                   name="displayName"
+                  readonly=""
                 />
                 <textarea
                   aria-hidden="true"
-                  class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
                   readonly=""
                   tabindex="-1"
                 />
               </div>
               <p
-                class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
                 id="_r_XXXX_-helper-text"
               >
                 Optional string used for display in the web application. Can be overwritten w/o tracking
@@ -4604,7 +4610,7 @@ exports[`NewPositionalVariantFusion snapshot 1`] = `
               class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
             >
               <label
-                class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
                 data-shrink="false"
                 for="_r_XXXX_"
                 id="_r_XXXX_-label"
@@ -4612,25 +4618,27 @@ exports[`NewPositionalVariantFusion snapshot 1`] = `
                 displayName
               </label>
               <div
-                class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
+                class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
               >
                 <textarea
                   aria-describedby="_r_XXXX_-helper-text"
                   aria-invalid="false"
-                  class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
                   data-testid="displayName"
+                  disabled=""
                   id="_r_XXXX_"
                   name="displayName"
+                  readonly=""
                 />
                 <textarea
                   aria-hidden="true"
-                  class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
                   readonly=""
                   tabindex="-1"
                 />
               </div>
               <p
-                class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
                 id="_r_XXXX_-helper-text"
               >
                 Optional string used for display in the web application. Can be overwritten w/o tracking
@@ -5741,7 +5749,7 @@ exports[`NewPositionalVariantOther snapshot 1`] = `
               class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
             >
               <label
-                class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
                 data-shrink="false"
                 for="_r_XXXX_"
                 id="_r_XXXX_-label"
@@ -5749,25 +5757,27 @@ exports[`NewPositionalVariantOther snapshot 1`] = `
                 displayName
               </label>
               <div
-                class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
+                class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
               >
                 <textarea
                   aria-describedby="_r_XXXX_-helper-text"
                   aria-invalid="false"
-                  class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
                   data-testid="displayName"
+                  disabled=""
                   id="_r_XXXX_"
                   name="displayName"
+                  readonly=""
                 />
                 <textarea
                   aria-hidden="true"
-                  class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
                   readonly=""
                   tabindex="-1"
                 />
               </div>
               <p
-                class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
                 id="_r_XXXX_-helper-text"
               >
                 Optional string used for display in the web application. Can be overwritten w/o tracking
@@ -6730,7 +6740,7 @@ exports[`NewPositionalVariantSubstitution snapshot 1`] = `
               class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
             >
               <label
-                class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
                 data-shrink="false"
                 for="_r_XXXX_"
                 id="_r_XXXX_-label"
@@ -6738,25 +6748,27 @@ exports[`NewPositionalVariantSubstitution snapshot 1`] = `
                 displayName
               </label>
               <div
-                class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
+                class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
               >
                 <textarea
                   aria-describedby="_r_XXXX_-helper-text"
                   aria-invalid="false"
-                  class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
                   data-testid="displayName"
+                  disabled=""
                   id="_r_XXXX_"
                   name="displayName"
+                  readonly=""
                 />
                 <textarea
                   aria-hidden="true"
-                  class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
                   readonly=""
                   tabindex="-1"
                 />
               </div>
               <p
-                class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
                 id="_r_XXXX_-helper-text"
               >
                 Optional string used for display in the web application. Can be overwritten w/o tracking
@@ -8940,7 +8952,7 @@ exports[`NewSourceAsAdmin snapshot 1`] = `
               class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
             >
               <label
-                class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
                 data-shrink="false"
                 for="_r_XXXX_"
                 id="_r_XXXX_-label"
@@ -8948,25 +8960,27 @@ exports[`NewSourceAsAdmin snapshot 1`] = `
                 displayName
               </label>
               <div
-                class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
+                class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
               >
                 <textarea
                   aria-describedby="_r_XXXX_-helper-text"
                   aria-invalid="false"
-                  class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
                   data-testid="displayName"
+                  disabled=""
                   id="_r_XXXX_"
                   name="displayName"
+                  readonly=""
                 />
                 <textarea
                   aria-hidden="true"
-                  class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
                   readonly=""
                   tabindex="-1"
                 />
               </div>
               <p
-                class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
                 id="_r_XXXX_-helper-text"
               >
                 Optional string used for display in the web application. Can be overwritten w/o tracking

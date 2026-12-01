@@ -481,6 +481,10 @@ function prepareModels() {
       }
     });
 
+    if (preparedModel.properties.displayName) {
+      preparedModel.properties.displayName.readOnly = true;
+    }
+
     if (model.isEdge && model.name !== 'E') {
       preparedModel.properties.in = {
         ...preparedModel.properties.in,

@@ -1,17 +1,29 @@
-import { act, renderHook } from '@testing-library/react';
+import {
+  act, renderHook, waitFor,
+} from '@testing-library/react';
+import { omit } from 'lodash';
 import React from 'react';
 import { QueryClient, QueryClientProvider } from 'react-query';
 import {
-  describe, expect, test, vi,
+  afterEach, describe, expect, test, vi,
 } from 'vitest';
 
 import { AuthContext, AuthContextState } from '@/components/Auth';
 import { FORM_VARIANT } from '@/components/util';
+import api from '@/services/api';
 
 import { GeneralRecordType } from '../../types';
-import useSchemaForm, { FormContextState } from '../useSchemaForm';
+import useSchemaForm, { FormContextState, shouldHideField } from '../useSchemaForm';
+
+const snackbar = vi.hoisted(() => ({ enqueueSnackbar: vi.fn(), closeSnackbar: vi.fn() }));
+
+vi.mock('notistack', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('notistack')>()),
+  useSnackbar: () => snackbar,
+}));
 
 type Model = FormContextState['model'];
+type Options = Omit<NonNullable<Parameters<typeof useSchemaForm>[2]>, 'variant'>;
 type Props = { model: Model; variant: FORM_VARIANT; initialValue?: Record<string, unknown> };
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Form = Omit<FormContextState, 'content'> & { content: Record<string, any> };
@@ -30,11 +42,11 @@ const makeModel = (): Model => ({
   },
 });
 
-const renderForm = (model: Model, variant: FORM_VARIANT, initialValue?: Record<string, unknown>) => {
+const renderForm = (model: Model, variant: FORM_VARIANT, initialValue?: Record<string, unknown>, options: Options = {}) => {
   const queryClient = new QueryClient();
 
-  return renderHook(
-    ({ model: m, variant: v, initialValue: value }: Props): Form => useSchemaForm(m, value as GeneralRecordType | undefined, { variant: v }),
+  return Object.assign(renderHook(
+    ({ model: m, variant: v, initialValue: value }: Props): Form => useSchemaForm(m, value as GeneralRecordType | undefined, { ...options, variant: v }),
     {
       initialProps: { model, variant, initialValue },
       wrapper: ({ children }) => (
@@ -43,7 +55,7 @@ const renderForm = (model: Model, variant: FORM_VARIANT, initialValue?: Record<s
         </QueryClientProvider>
       ),
     },
-  );
+  ), { queryClient });
 };
 
 type Rendered = ReturnType<typeof renderForm>;
@@ -54,6 +66,11 @@ const update = ({ result }: Rendered, updates: Record<string, unknown>) => {
 };
 
 describe('useSchemaForm', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.clearAllMocks();
+  });
+
   describe('initial state', () => {
     test('applies defaults, generated defaults and empty embedded records for new forms', () => {
       const state = renderForm(makeModel(), FORM_VARIANT.NEW).result.current;
@@ -118,11 +135,10 @@ describe('useSchemaForm', () => {
     });
 
     test('filters invalid properties from an initial embedded value', () => {
-      const state = renderForm(makeModel(), FORM_VARIANT.EDIT, {
-        start: { '@class': 'GenomicPosition', pos: 1, bogus: true },
-      }).result.current;
+      const start = { '@class': 'GenomicPosition', pos: 1, bogus: true };
+      const state = renderForm(makeModel(), FORM_VARIANT.EDIT, { start }).result.current;
 
-      expect(state.content.start).toEqual({ '@class': 'GenomicPosition', pos: 1 });
+      expect(state.content.start).toEqual(omit(start, 'bogus'));
     });
 
     test('validates the content', () => {
@@ -133,15 +149,6 @@ describe('useSchemaForm', () => {
       expect(state.validation.valid).toBe(false);
       expect(state.validation.properties?.other).toMatchObject({ valid: false, message: 'Required Value' });
       expect(state.validation.properties?.name).toMatchObject({ valid: true });
-    });
-
-    test('is valid when all mandatory values are present', () => {
-      const model = makeModel();
-      model.properties.start.nullable = true;
-      model.properties.other.mandatory = true;
-      const state = renderForm(model, FORM_VARIANT.NEW, { other: 'value' }).result.current;
-
-      expect(state.validation.valid).toBe(true);
     });
   });
 
@@ -176,11 +183,31 @@ describe('useSchemaForm', () => {
   });
 
   describe('update', () => {
-    test('sets the values and marks the form dirty', () => {
-      const state = update(renderForm(makeModel(), FORM_VARIANT.NEW), { name: 'one', other: 'two' });
+    test('replace clears the previous content before applying the updates', () => {
+      const form = renderForm(makeModel(), FORM_VARIANT.EDIT, { name: 'a', other: 'b' });
+      act(() => form.result.current.update({ other: 'c' }, { replace: true }));
 
-      expect(state.content).toMatchObject({ name: 'one', other: 'two' });
-      expect(state.isDirty).toBe(true);
+      expect(form.result.current.content).toEqual({ other: 'c' });
+    });
+
+    test.each([
+      ['update', (form: Form) => form.update({ other: 'value' })],
+      ['updateField', (form: Form) => form.updateField('other', 'value')],
+      ['updateFieldEvent', (form: Form) => form.updateFieldEvent({ target: { name: 'other', value: 'value' } })],
+    ])('%s sets the value and marks the form dirty', (_, change) => {
+      const form = renderForm(makeModel(), FORM_VARIANT.NEW);
+      act(() => change(form.result.current));
+
+      expect(form.result.current.content.other).toBe('value');
+      expect(form.result.current.isDirty).toBe(true);
+    });
+
+    test('updateFieldEvent falls back to the name attribute of the target', () => {
+      const form = renderForm(makeModel(), FORM_VARIANT.NEW);
+      const target = { name: '', value: 'value', getAttribute: (attr: string) => (attr === 'name' ? 'other' : null) };
+      act(() => form.result.current.updateFieldEvent({ target }));
+
+      expect(form.result.current.content.other).toBe('value');
     });
 
     test('revalidates the updated values', () => {
@@ -198,15 +225,11 @@ describe('useSchemaForm', () => {
       expect(update(form, { other: '' }).validation.valid).toBe(false);
     });
 
-    test('dotted paths update a property of an embedded record', () => {
-      const state = update(renderForm(makeModel(), FORM_VARIANT.NEW), { 'start.pos': 5 });
-
-      expect(state.content.start).toEqual({ '@class': 'GenomicPosition', pos: 5 });
-    });
-
-    test('dotted paths create a missing embedded record with the linked class', () => {
-      const model = makeModel();
-      const state = update(renderForm(model, FORM_VARIANT.EDIT, {}), { 'start.pos': 5 });
+    test.each([
+      ['an existing', FORM_VARIANT.NEW],
+      ['a missing', FORM_VARIANT.EDIT],
+    ])('dotted paths update %s embedded record', (_, variant) => {
+      const state = update(renderForm(makeModel(), variant, {}), { 'start.pos': 5 });
 
       expect(state.content.start).toEqual({ '@class': 'GenomicPosition', pos: 5 });
     });
@@ -243,11 +266,10 @@ describe('useSchemaForm', () => {
 
     describe('embedded value filtering', () => {
       test('removes properties which do not belong to the embedded class', () => {
-        const state = update(renderForm(makeModel(), FORM_VARIANT.NEW), {
-          start: { '@class': 'GenomicPosition', pos: 1, bogus: true },
-        });
+        const start = { '@class': 'GenomicPosition', pos: 1, bogus: true };
+        const state = update(renderForm(makeModel(), FORM_VARIANT.NEW), { start });
 
-        expect(state.content.start).toEqual({ '@class': 'GenomicPosition', pos: 1 });
+        expect(state.content.start).toEqual(omit(start, 'bogus'));
       });
 
       test('falls back to the linked class when the given class does not inherit from it', () => {
@@ -262,12 +284,162 @@ describe('useSchemaForm', () => {
       test('keeps a subclass of the linked class', () => {
         const model = makeModel();
         model.properties.start.linkedClass = 'Position';
-        const state = update(renderForm(model, FORM_VARIANT.NEW), {
-          start: { '@class': 'GenomicPosition', pos: 1, bogus: true },
-        });
+        const start = { '@class': 'GenomicPosition', pos: 1, bogus: true };
+        const state = update(renderForm(model, FORM_VARIANT.NEW), { start });
 
-        expect(state.content.start).toEqual({ '@class': 'GenomicPosition', pos: 1 });
+        expect(state.content.start).toEqual(omit(start, 'bogus'));
       });
+
+      test('allows clearing an embedded record', () => {
+        const state = update(renderForm(makeModel(), FORM_VARIANT.NEW), { start: null });
+
+        expect(state.content.start).toBeNull();
+      });
+
+      test('leaves the value alone when the resolved class is abstract', () => {
+        const model = makeModel();
+        model.properties.start.linkedClass = 'Position';
+        const state = update(renderForm(model, FORM_VARIANT.NEW), { start: { pos: 1, bogus: true } });
+
+        expect(state.content.start).toEqual({ pos: 1, bogus: true });
+      });
+    });
+  });
+
+  describe('additionalValidationFn', () => {
+    test('makes the form invalid and sets the message when it returns an error', () => {
+      const additionalValidationFn = vi.fn((content) => (content.other === 'bad' ? 'other is bad' : ''));
+      const model = makeModel();
+      model.properties.start.nullable = true;
+      const form = renderForm(model, FORM_VARIANT.NEW, { other: 'ok' }, { additionalValidationFn });
+
+      expect(form.result.current.validation).toMatchObject({ valid: true, message: '' });
+
+      const state = update(form, { other: 'bad' });
+
+      expect(state.validation).toMatchObject({ valid: false, message: 'other is bad' });
+      expect(additionalValidationFn).toHaveBeenLastCalledWith(state.content);
+    });
+  });
+
+  describe('actions', () => {
+    const actionModel = (name = 'Mock', routeName = '/mocks'): Model => ({
+      name,
+      routeName,
+      properties: { name: { name: 'name', type: 'string' } },
+    });
+    const created = { '@rid': '#1:2', name: 'n' };
+
+    test('submit creates new records with a cleaned payload', async () => {
+      const post = vi.spyOn(api, 'post').mockResolvedValue(created);
+      const onActionSuccess = vi.fn();
+      const form = renderForm(actionModel(), FORM_VARIANT.NEW, {
+        name: 'n',
+        skipped: undefined,
+        out_ImpliedBy: [{ '@rid': '#9:9' }],
+        in_ImpliedBy: [{ '@rid': '#9:8' }],
+        link: { '@rid': '#3:4', name: 'linked' },
+        links: [{ '@rid': '#5:6' }, { nested: { '@rid': '#7:8' } }, 'raw'],
+        embedded: { pos: 1 },
+        empty: null,
+      }, { onActionSuccess });
+
+      act(() => form.result.current.action.submit());
+
+      await waitFor(() => expect(onActionSuccess).toHaveBeenCalledWith(created));
+      expect(post).toHaveBeenCalledWith('/mocks', {
+        '@class': 'Mock',
+        name: 'n',
+        link: '#3:4',
+        links: ['#5:6', { nested: '#7:8' }, 'raw'],
+        embedded: { pos: 1 },
+        empty: null,
+      });
+      expect(snackbar.enqueueSnackbar).toHaveBeenCalledWith('Successfully created the record #1:2', { variant: 'success' });
+    });
+
+    test('submit adds an initial review to new statements', async () => {
+      const post = vi.spyOn(api, 'post').mockResolvedValue(created);
+      const form = renderForm(actionModel('Statement', '/statements'), FORM_VARIANT.NEW, { name: 'n' });
+
+      act(() => form.result.current.action.submit());
+
+      await waitFor(() => expect(post).toHaveBeenCalled());
+      expect(post).toHaveBeenCalledWith('/statements', {
+        '@class': 'Statement',
+        name: 'n',
+        reviewStatus: 'initial',
+        reviews: [{ status: 'initial', comment: '', createdBy: '#1:1' }],
+      });
+    });
+
+    test('submit keeps existing reviews and review status on new statements', async () => {
+      const post = vi.spyOn(api, 'post').mockResolvedValue(created);
+      const reviews = [{ status: 'passed', comment: 'ok' }];
+      const form = renderForm(actionModel('Statement', '/statements'), FORM_VARIANT.NEW, { reviewStatus: 'passed', reviews });
+
+      act(() => form.result.current.action.submit());
+
+      await waitFor(() => expect(post).toHaveBeenCalled());
+      expect(post.mock.calls[0][1]).toMatchObject({ reviewStatus: 'passed', reviews });
+    });
+
+    test('submit patches existing records without the display name', async () => {
+      const patch = vi.spyOn(api, 'patch').mockResolvedValue(created);
+      const record = {
+        '@class': 'Mock', '@rid': '#1:2', displayName: 'display', name: 'n',
+      };
+      const form = renderForm(actionModel(), FORM_VARIANT.EDIT, record);
+
+      act(() => form.result.current.action.submit());
+
+      await waitFor(() => expect(snackbar.enqueueSnackbar).toHaveBeenCalledWith('Successfully updated the record #1:2', { variant: 'success' }));
+      expect(patch).toHaveBeenCalledWith('/mocks/1:2', omit(record, 'displayName'));
+    });
+
+    test('submit does not send the request when the form has errors', () => {
+      vi.spyOn(console, 'error').mockImplementation(() => {}); // prevent logging during test run
+      const post = vi.spyOn(api, 'post');
+      const model = actionModel();
+      model.properties.name.mandatory = true;
+      const form = renderForm(model, FORM_VARIANT.NEW);
+
+      act(() => form.result.current.action.submit());
+
+      expect(post).not.toHaveBeenCalled();
+      expect(form.result.current.isDirty).toBe(true);
+      expect(snackbar.enqueueSnackbar).toHaveBeenCalledWith(
+        'There are errors in the form which must be resolved before it can be submitted.',
+        { variant: 'error' },
+      );
+    });
+
+    test('delete removes the record', async () => {
+      const del = vi.spyOn(api, 'delete').mockResolvedValue(created);
+      const onActionSuccess = vi.fn();
+      const form = renderForm(actionModel(), FORM_VARIANT.VIEW, { '@rid': '#1:2' }, { onActionSuccess });
+
+      act(() => form.result.current.action.delete());
+
+      await waitFor(() => expect(onActionSuccess).toHaveBeenCalledWith(created));
+      expect(del).toHaveBeenCalledWith('/mocks/1:2');
+      expect(snackbar.enqueueSnackbar).toHaveBeenCalledWith('Successfully deleted the record #1:2', { variant: 'success' });
+    });
+
+    test.each([
+      [FORM_VARIANT.NEW, true],
+      [FORM_VARIANT.VIEW, false],
+    ])('while in progress a %s form disabled is %s', async (variant, disabled) => {
+      vi.spyOn(api, 'post').mockReturnValue(new Promise(() => {}));
+      vi.spyOn(api, 'delete').mockReturnValue(new Promise(() => {}));
+      const form = renderForm(actionModel(), variant, { '@rid': '#1:2' });
+
+      expect(form.result.current.disabled).toBe(false);
+
+      act(() => (variant === FORM_VARIANT.NEW ? form.result.current.action.submit() : form.result.current.action.delete()));
+
+      await waitFor(() => expect(form.result.current.action.inProgress).toBe(true));
+      expect(form.result.current.disabled).toBe(disabled);
     });
   });
 
@@ -327,5 +499,27 @@ describe('useSchemaForm', () => {
       expect(second.properties).toBe(originalProperties);
       expect(second.properties.detail.mandatory).toBeUndefined();
     });
+  });
+});
+
+describe('shouldHideField', () => {
+  type Prop = Parameters<typeof shouldHideField>[1];
+  const prop = (overrides: Partial<Prop> = {}) => ({ name: 'prop', type: 'string', ...overrides }) as Prop;
+
+  test.each([true, false])('uses the explicit hide flag (%s) when set', (hide) => {
+    expect(shouldHideField(FORM_VARIANT.VIEW, prop({ hide, generated: true }), '')).toBe(hide);
+  });
+
+  test.each([
+    [FORM_VARIANT.NEW, true, 'value', true],
+    [FORM_VARIANT.NEW, false, '', false],
+    [FORM_VARIANT.EDIT, true, '', true],
+    [FORM_VARIANT.EDIT, true, null, true],
+    [FORM_VARIANT.EDIT, true, 'value', false],
+    [FORM_VARIANT.EDIT, false, undefined, false],
+    [FORM_VARIANT.VIEW, false, undefined, true],
+    [FORM_VARIANT.VIEW, false, 'value', false],
+  ])('%s form with generated=%s and value=%s is hidden: %s', (variant, generated, value, expected) => {
+    expect(Boolean(shouldHideField(variant, prop({ generated }), value))).toBe(expected);
   });
 });

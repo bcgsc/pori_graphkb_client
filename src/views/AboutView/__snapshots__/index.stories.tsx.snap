@@ -1529,7 +1529,8 @@ exports[`GettingStartedTab snapshot 1`] = `
                   class="MuiListItemText-primary MuiTypography-body2 MuiTypography-root css-XXXX-MuiTypography-root"
                 >
                   <a
-                    href="about/getting-started#welcome"
+                    data-discover="true"
+                    href="/about/getting-started#welcome"
                   >
                     Welcome
                   </a>
@@ -1554,7 +1555,8 @@ exports[`GettingStartedTab snapshot 1`] = `
                   class="MuiListItemText-primary MuiTypography-body2 MuiTypography-root css-XXXX-MuiTypography-root"
                 >
                   <a
-                    href="about/getting-started#core-concepts"
+                    data-discover="true"
+                    href="/about/getting-started#core-concepts"
                   >
                     Core Concepts
                   </a>
@@ -1579,7 +1581,8 @@ exports[`GettingStartedTab snapshot 1`] = `
                   class="MuiListItemText-primary MuiTypography-body2 MuiTypography-root css-XXXX-MuiTypography-root"
                 >
                   <a
-                    href="about/getting-started#statement-examples"
+                    data-discover="true"
+                    href="/about/getting-started#statement-examples"
                   >
                     Statement Examples
                   </a>
@@ -1604,7 +1607,8 @@ exports[`GettingStartedTab snapshot 1`] = `
                   class="MuiListItemText-primary MuiTypography-body2 MuiTypography-root css-XXXX-MuiTypography-root"
                 >
                   <a
-                    href="about/getting-started#querying"
+                    data-discover="true"
+                    href="/about/getting-started#querying"
                   >
                     Querying
                   </a>
@@ -1629,7 +1633,8 @@ exports[`GettingStartedTab snapshot 1`] = `
                   class="MuiListItemText-primary MuiTypography-body2 MuiTypography-root css-XXXX-MuiTypography-root"
                 >
                   <a
-                    href="about/getting-started#adding-data"
+                    data-discover="true"
+                    href="/about/getting-started#adding-data"
                   >
                     Adding Data
                   </a>
@@ -1654,7 +1659,8 @@ exports[`GettingStartedTab snapshot 1`] = `
                   class="MuiListItemText-primary MuiTypography-body2 MuiTypography-root css-XXXX-MuiTypography-root"
                 >
                   <a
-                    href="about/getting-started#graph-view"
+                    data-discover="true"
+                    href="/about/getting-started#graph-view"
                   >
                     Graph View
                   </a>
@@ -3419,7 +3425,8 @@ exports[`TermsTab snapshot 1`] = `
                   class="MuiListItemText-primary MuiTypography-body2 MuiTypography-root css-XXXX-MuiTypography-root"
                 >
                   <a
-                    href="about/terms#term-a"
+                    data-discover="true"
+                    href="/about/terms#term-a"
                   >
                     Term A
                   </a>
@@ -3618,7 +3625,8 @@ exports[`TermsTabSigned snapshot 1`] = `
                   class="MuiListItemText-primary MuiTypography-body2 MuiTypography-root css-XXXX-MuiTypography-root"
                 >
                   <a
-                    href="about/terms#term-a"
+                    data-discover="true"
+                    href="/about/terms#term-a"
                   >
                     Term A
                   </a>

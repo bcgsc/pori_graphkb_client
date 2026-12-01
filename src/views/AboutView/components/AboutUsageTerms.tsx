@@ -12,7 +12,7 @@ import ActionButton from '@/components/ActionButton';
 import { useAuth } from '@/components/Auth';
 import api from '@/services/api';
 
-import TableOfContext from './TableOfContents';
+import TableOfContents from './TableOfContents';
 
 const AboutUsageTerms = () => {
   const { user } = useAuth();
@@ -39,7 +39,7 @@ const AboutUsageTerms = () => {
       <Typography variant="h2">
         GraphKB Terms of Use
       </Typography>
-      <TableOfContext baseRoute="about/terms" sections={data?.content ?? []} />
+      <TableOfContents sections={data?.content ?? []} />
       {data?.content.map((sectionDatum) => (
         <div key={sectionDatum.id}>
           <Typography id={sectionDatum.id} variant="h3">

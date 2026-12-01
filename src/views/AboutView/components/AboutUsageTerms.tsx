@@ -39,7 +39,7 @@ const AboutUsageTerms = () => {
       <Typography variant="h2">
         GraphKB Terms of Use
       </Typography>
-      <TableOfContext baseRoute="about/terms" sections={data?.content ?? []} />
+      <TableOfContext sections={data?.content ?? []} />
       {data?.content.map((sectionDatum) => (
         <div key={sectionDatum.id}>
           <Typography id={sectionDatum.id} variant="h3">

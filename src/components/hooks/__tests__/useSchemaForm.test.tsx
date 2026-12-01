@@ -1,23 +1,24 @@
-import { produce } from 'immer';
+import { act, renderHook } from '@testing-library/react';
+import React from 'react';
+import { QueryClient, QueryClientProvider } from 'react-query';
 import {
   describe, expect, test, vi,
 } from 'vitest';
 
+import { AuthContext, AuthContextState } from '@/components/Auth';
 import { FORM_VARIANT } from '@/components/util';
 
-import { FormContextState, reducer } from '../useSchemaForm';
+import { GeneralRecordType } from '../../types';
+import useSchemaForm, { FormContextState } from '../useSchemaForm';
 
 type Model = FormContextState['model'];
-/* eslint-disable @typescript-eslint/no-explicit-any */
-type State = {
-  model: Model;
-  content: Record<string, any>;
-  isDirty: boolean;
-  variant: FORM_VARIANT;
-  validation: { valid: boolean; properties?: Record<string, any> };
-};
+type Props = { model: Model; variant: FORM_VARIANT; initialValue?: Record<string, unknown> };
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Form = Omit<FormContextState, 'content'> & { content: Record<string, any> };
 
-const run = produce(reducer) as unknown as (state: unknown, action: unknown) => State;
+const auth = {
+  isAdmin: false, hasWriteAccess: true, user: { '@rid': '#1:1', name: 'user', groups: [] }, username: 'user',
+} as unknown as AuthContextState;
 
 const makeModel = (): Model => ({
   name: 'Mock',
@@ -29,21 +30,33 @@ const makeModel = (): Model => ({
   },
 });
 
-const emptyState = (model: Model, variant = FORM_VARIANT.VIEW): State => ({
-  model, content: {}, variant, isDirty: false, validation: { valid: true, properties: {} },
-});
+const renderForm = (model: Model, variant: FORM_VARIANT, initialValue?: Record<string, unknown>) => {
+  const queryClient = new QueryClient();
 
-const reset = (model: Model, variant: FORM_VARIANT, initialValue?: Record<string, unknown>, from = emptyState(model)) => run(
-  from,
-  { type: 'RESET_FORM', payload: { model, initialValue, variant } },
-);
+  return renderHook(
+    ({ model: m, variant: v, initialValue: value }: Props): Form => useSchemaForm(m, value as GeneralRecordType | undefined, { variant: v }),
+    {
+      initialProps: { model, variant, initialValue },
+      wrapper: ({ children }) => (
+        <QueryClientProvider client={queryClient}>
+          <AuthContext.Provider value={auth}>{children}</AuthContext.Provider>
+        </QueryClientProvider>
+      ),
+    },
+  );
+};
 
-const update = (state: State, updates: Record<string, unknown>) => run(state, { type: 'UPDATE_FORM', payload: { updates } });
+type Rendered = ReturnType<typeof renderForm>;
 
-describe('useSchemaForm reducer', () => {
-  describe('RESET_FORM', () => {
+const update = ({ result }: Rendered, updates: Record<string, unknown>) => {
+  act(() => result.current.update(updates));
+  return result.current;
+};
+
+describe('useSchemaForm', () => {
+  describe('initial state', () => {
     test('applies defaults, generated defaults and empty embedded records for new forms', () => {
-      const state = reset(makeModel(), FORM_VARIANT.NEW);
+      const state = renderForm(makeModel(), FORM_VARIANT.NEW).result.current;
 
       expect(state.content).toEqual({
         name: 'abc',
@@ -56,7 +69,7 @@ describe('useSchemaForm reducer', () => {
     });
 
     test('keeps provided values instead of defaults', () => {
-      const state = reset(makeModel(), FORM_VARIANT.NEW, { name: 'given' });
+      const state = renderForm(makeModel(), FORM_VARIANT.NEW, { name: 'given' }).result.current;
 
       expect(state.content.name).toBe('given');
       expect(state.content.slug).toBe('slug-given');
@@ -66,7 +79,7 @@ describe('useSchemaForm reducer', () => {
       const model = makeModel();
       model.properties.other.nullable = true;
       model.properties.other.default = 'fallback';
-      const state = reset(model, FORM_VARIANT.NEW, { name: null, other: null });
+      const state = renderForm(model, FORM_VARIANT.NEW, { name: null, other: null }).result.current;
 
       expect(state.content.name).toBe('abc');
       expect(state.content.other).toBeNull();
@@ -76,14 +89,14 @@ describe('useSchemaForm reducer', () => {
       const model = makeModel();
       model.properties.name.readOnly = true;
       model.properties.slug.generated = true;
-      const state = reset(model, FORM_VARIANT.NEW);
+      const state = renderForm(model, FORM_VARIANT.NEW).result.current;
 
       expect(state.content.name).toBeUndefined();
       expect(state.content.slug).toBeUndefined();
     });
 
     test('does not apply defaults for edit forms and marks them dirty', () => {
-      const state = reset(makeModel(), FORM_VARIANT.EDIT, { other: 'value' });
+      const state = renderForm(makeModel(), FORM_VARIANT.EDIT, { other: 'value' }).result.current;
 
       expect(state.content.name).toBeUndefined();
       expect(state.content.other).toBe('value');
@@ -94,20 +107,20 @@ describe('useSchemaForm reducer', () => {
       const model = makeModel();
       model.properties.other.mandatory = true;
       const initialValue = { start: { '@class': 'GenomicPosition', pos: 1, bogus: true } };
-      const state = reset(model, FORM_VARIANT.VIEW, initialValue);
+      const state = renderForm(model, FORM_VARIANT.VIEW, initialValue).result.current;
 
       expect(state.content).toEqual(initialValue);
-      expect(state.validation).toEqual({ valid: true, properties: {} });
+      expect(state.validation).toEqual({ valid: true, properties: {}, message: '' });
     });
 
     test('uses an empty record when there is no initial value', () => {
-      expect(reset(makeModel(), FORM_VARIANT.VIEW).content).toEqual({});
+      expect(renderForm(makeModel(), FORM_VARIANT.VIEW).result.current.content).toEqual({});
     });
 
     test('filters invalid properties from an initial embedded value', () => {
-      const state = reset(makeModel(), FORM_VARIANT.EDIT, {
+      const state = renderForm(makeModel(), FORM_VARIANT.EDIT, {
         start: { '@class': 'GenomicPosition', pos: 1, bogus: true },
-      });
+      }).result.current;
 
       expect(state.content.start).toEqual({ '@class': 'GenomicPosition', pos: 1 });
     });
@@ -115,7 +128,7 @@ describe('useSchemaForm reducer', () => {
     test('validates the content', () => {
       const model = makeModel();
       model.properties.other.mandatory = true;
-      const state = reset(model, FORM_VARIANT.NEW);
+      const state = renderForm(model, FORM_VARIANT.NEW).result.current;
 
       expect(state.validation.valid).toBe(false);
       expect(state.validation.properties?.other).toMatchObject({ valid: false, message: 'Required Value' });
@@ -126,36 +139,45 @@ describe('useSchemaForm reducer', () => {
       const model = makeModel();
       model.properties.start.nullable = true;
       model.properties.other.mandatory = true;
-      const state = reset(model, FORM_VARIANT.NEW, { other: 'value' });
+      const state = renderForm(model, FORM_VARIANT.NEW, { other: 'value' }).result.current;
 
       expect(state.validation.valid).toBe(true);
     });
+  });
 
+  describe('reset on prop change', () => {
     test('resets previous content, dirty flag and validation', () => {
       const model = makeModel();
       model.properties.other.mandatory = true;
-      const dirty = update(reset(model, FORM_VARIANT.NEW), { other: 'changed' });
-      const state = reset(model, FORM_VARIANT.VIEW, { other: 'fresh' }, dirty);
+      const form = renderForm(model, FORM_VARIANT.NEW);
+      update(form, { other: 'changed' });
+
+      expect(form.result.current.isDirty).toBe(true);
+
+      form.rerender({ model, variant: FORM_VARIANT.VIEW, initialValue: { other: 'fresh' } });
+      const state = form.result.current;
 
       expect(state.content).toEqual({ other: 'fresh' });
       expect(state.isDirty).toBe(false);
-      expect(state.validation).toEqual({ valid: true, properties: {} });
+      expect(state.validation).toEqual({ valid: true, properties: {}, message: '' });
     });
   });
 
-  describe('SET_FORM_DIRTY', () => {
+  describe('setDirty', () => {
     test('marks the form dirty without changing content', () => {
-      const initial = reset(makeModel(), FORM_VARIANT.NEW);
-      const state = run(initial, { type: 'SET_FORM_DIRTY' });
+      const form = renderForm(makeModel(), FORM_VARIANT.NEW);
+      const initial = form.result.current;
+      act(() => initial.setDirty(true));
+      const state = form.result.current;
 
       expect(state.isDirty).toBe(true);
       expect(state.content).toEqual(initial.content);
     });
   });
 
-  describe('UPDATE_FORM', () => {
+  describe('update', () => {
     test('sets the values and marks the form dirty', () => {
-      const state = update(reset(makeModel(), FORM_VARIANT.NEW), { name: 'one', other: 'two' });
+      const state = update(renderForm(makeModel(), FORM_VARIANT.NEW), { name: 'one', other: 'two' });
 
       expect(state.content).toMatchObject({ name: 'one', other: 'two' });
       expect(state.isDirty).toBe(true);
@@ -165,27 +187,26 @@ describe('useSchemaForm reducer', () => {
       const model = makeModel();
       model.properties.start.nullable = true;
       model.properties.other.mandatory = true;
-      const initial = reset(model, FORM_VARIANT.NEW);
+      const form = renderForm(model, FORM_VARIANT.NEW);
 
-      expect(initial.validation.valid).toBe(false);
+      expect(form.result.current.validation.valid).toBe(false);
 
-      const filled = update(initial, { other: 'value' });
+      const filled = update(form, { other: 'value' });
 
       expect(filled.validation.valid).toBe(true);
       expect(filled.validation.properties?.other.valid).toBe(true);
-      expect(update(filled, { other: '' }).validation.valid).toBe(false);
+      expect(update(form, { other: '' }).validation.valid).toBe(false);
     });
 
     test('dotted paths update a property of an embedded record', () => {
-      let state = reset(makeModel(), FORM_VARIANT.NEW);
-      state = update(state, { 'start.pos': 5 });
+      const state = update(renderForm(makeModel(), FORM_VARIANT.NEW), { 'start.pos': 5 });
 
       expect(state.content.start).toEqual({ '@class': 'GenomicPosition', pos: 5 });
     });
 
     test('dotted paths create a missing embedded record with the linked class', () => {
       const model = makeModel();
-      const state = update(reset(model, FORM_VARIANT.EDIT, {}), { 'start.pos': 5 });
+      const state = update(renderForm(model, FORM_VARIANT.EDIT, {}), { 'start.pos': 5 });
 
       expect(state.content.start).toEqual({ '@class': 'GenomicPosition', pos: 5 });
     });
@@ -199,7 +220,7 @@ describe('useSchemaForm reducer', () => {
           displayNameTemplate: { name: 'displayNameTemplate', type: 'string', generateDefault },
         },
       };
-      const state = update(reset(model, FORM_VARIANT.EDIT, { subject: 'a', displayNameTemplate: 'old' }), { subject: 'b' });
+      const state = update(renderForm(model, FORM_VARIANT.EDIT, { subject: 'a', displayNameTemplate: 'old' }), { subject: 'b' });
 
       expect(state.content.displayNameTemplate).toBe('template-b');
       expect(generateDefault).toHaveBeenCalledWith({ subject: 'b' });
@@ -214,7 +235,7 @@ describe('useSchemaForm reducer', () => {
           displayNameTemplate: { name: 'displayNameTemplate', type: 'string', generateDefault },
         },
       };
-      const state = update(reset(model, FORM_VARIANT.EDIT, { subject: 'a' }), { subject: 'b' });
+      const state = update(renderForm(model, FORM_VARIANT.EDIT, { subject: 'a' }), { subject: 'b' });
 
       expect(state.content.displayNameTemplate).toBeUndefined();
       expect(generateDefault).not.toHaveBeenCalled();
@@ -222,7 +243,7 @@ describe('useSchemaForm reducer', () => {
 
     describe('embedded value filtering', () => {
       test('removes properties which do not belong to the embedded class', () => {
-        const state = update(reset(makeModel(), FORM_VARIANT.NEW), {
+        const state = update(renderForm(makeModel(), FORM_VARIANT.NEW), {
           start: { '@class': 'GenomicPosition', pos: 1, bogus: true },
         });
 
@@ -230,7 +251,7 @@ describe('useSchemaForm reducer', () => {
       });
 
       test('falls back to the linked class when the given class does not inherit from it', () => {
-        const state = update(reset(makeModel(), FORM_VARIANT.NEW), {
+        const state = update(renderForm(makeModel(), FORM_VARIANT.NEW), {
           start: { '@class': 'Statement', bogus: true },
         });
 
@@ -241,7 +262,7 @@ describe('useSchemaForm reducer', () => {
       test('keeps a subclass of the linked class', () => {
         const model = makeModel();
         model.properties.start.linkedClass = 'Position';
-        const state = update(reset(model, FORM_VARIANT.NEW), {
+        const state = update(renderForm(model, FORM_VARIANT.NEW), {
           start: { '@class': 'GenomicPosition', pos: 1, bogus: true },
         });
 
@@ -265,12 +286,13 @@ describe('useSchemaForm reducer', () => {
     });
 
     test('applies the overrides to the model and validation when the condition is met', () => {
-      const initial = reset(conditionalModel(), FORM_VARIANT.NEW);
+      const form = renderForm(conditionalModel(), FORM_VARIANT.NEW);
+      const initial = form.result.current;
 
       expect(initial.model.properties.detail.mandatory).toBeUndefined();
       expect(initial.validation.valid).toBe(true);
 
-      const special = update(initial, { kind: 'special' });
+      const special = update(form, { kind: 'special' });
 
       expect(special.model.properties.detail.mandatory).toBe(true);
       expect(special.validation.valid).toBe(false);
@@ -278,8 +300,9 @@ describe('useSchemaForm reducer', () => {
     });
 
     test('removes the overrides again when the condition stops being met', () => {
-      const special = update(reset(conditionalModel(), FORM_VARIANT.NEW), { kind: 'special' });
-      const ordinary = update(special, { kind: 'ordinary' });
+      const form = renderForm(conditionalModel(), FORM_VARIANT.NEW);
+      update(form, { kind: 'special' });
+      const ordinary = update(form, { kind: 'ordinary' });
 
       expect(ordinary.model.properties.detail.mandatory).toBeUndefined();
       expect(ordinary.validation.valid).toBe(true);
@@ -288,7 +311,7 @@ describe('useSchemaForm reducer', () => {
     test('does not mutate the original model when updating', () => {
       const model = conditionalModel();
       const originalProperties = model.properties;
-      update(reset(model, FORM_VARIANT.NEW), { kind: 'special' });
+      update(renderForm(model, FORM_VARIANT.NEW), { kind: 'special' });
 
       expect(model.properties).toBe(originalProperties);
       expect(model.properties.detail.mandatory).toBeUndefined();
@@ -298,8 +321,8 @@ describe('useSchemaForm reducer', () => {
       const first = conditionalModel();
       const second = conditionalModel();
       const originalProperties = second.properties;
-      const state = reset(first, FORM_VARIANT.NEW, { kind: 'special' });
-      reset(second, FORM_VARIANT.NEW, { kind: 'special' }, state);
+      const form = renderForm(first, FORM_VARIANT.NEW, { kind: 'special' });
+      form.rerender({ model: second, variant: FORM_VARIANT.NEW, initialValue: { kind: 'special' } });
 
       expect(second.properties).toBe(originalProperties);
       expect(second.properties.detail.mandatory).toBeUndefined();

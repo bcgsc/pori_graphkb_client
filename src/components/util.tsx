@@ -42,34 +42,6 @@ const cleanLinkedRecords = (content) => {
   return newContent;
 };
 
-const cleanPayload = (payload) => {
-  if (typeof payload !== 'object' || payload === null) {
-    return payload;
-  }
-  const newPayload = {};
-  Object.entries(payload).forEach(([key, value]) => {
-    if (value !== undefined && !/^(in|out)_\w+$/.exec(key)) {
-      if (typeof value === 'object' && value !== null) {
-        if (Array.isArray(value)) {
-          newPayload[key] = value.map((arr) => {
-            if (arr && arr['@rid']) {
-              return arr['@rid'];
-            }
-            return cleanPayload(arr);
-          });
-        } else if (value['@rid']) {
-          newPayload[key] = value['@rid'];
-        } else {
-          newPayload[key] = value;
-        }
-      } else {
-        newPayload[key] = value;
-      }
-    }
-  });
-  return newPayload;
-};
-
 function encodeJSON(input: unknown): string {
   // Escape non-Latin-1 code units without changing the legacy base64 format.
   const json = JSON.stringify(input).replace(
@@ -167,7 +139,6 @@ function validateQueryBody(query: unknown): query is Record<string, unknown> & {
 
 export {
   cleanLinkedRecords,
-  cleanPayload,
   decodeJSON,
   encodeJSON,
   extractRids,

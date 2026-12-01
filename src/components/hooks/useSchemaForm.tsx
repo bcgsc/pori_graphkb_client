@@ -17,9 +17,37 @@ import schema, { SchemaClassDefinition } from '@/services/schema';
 
 import { useAuth } from '../Auth';
 import { GeneralRecordType } from '../types';
-import { cleanPayload, FORM_VARIANT } from '../util';
+import { FORM_VARIANT } from '../util';
 
 setAutoFreeze(false);
+
+const cleanPayload = (payload) => {
+  if (typeof payload !== 'object' || payload === null) {
+    return payload;
+  }
+  const newPayload = {};
+  Object.entries(payload).forEach(([key, value]) => {
+    if (value !== undefined && !/^(in|out)_\w+$/.exec(key)) {
+      if (typeof value === 'object' && value !== null) {
+        if (Array.isArray(value)) {
+          newPayload[key] = value.map((arr) => {
+            if (arr && arr['@rid']) {
+              return arr['@rid'];
+            }
+            return cleanPayload(arr);
+          });
+        } else if (value['@rid']) {
+          newPayload[key] = value['@rid'];
+        } else {
+          newPayload[key] = value;
+        }
+      } else {
+        newPayload[key] = value;
+      }
+    }
+  });
+  return newPayload;
+};
 
 interface PartialSchemaClassDefinition extends Omit<Partial<SchemaClassDefinition>, 'name' | 'properties'> {
   name: string;

@@ -307,7 +307,7 @@ const useSchemaForm = (
       const payload = cleanPayload(state.content);
       payload['@class'] ??= state.model.name;
 
-      if (actionType === 'update' && payload.displayName) {
+      if (payload.displayName) {
         delete payload.displayName;
       }
 

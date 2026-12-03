@@ -8,7 +8,7 @@ import React, { ReactNode } from 'react';
 
 import FormLayout from '@/components/FormLayout';
 import {
-  FormContext, FormContextState, useEmbeddedForm, useFormContext,
+  FormContext, FormContextState, useEmbeddedForm,
 } from '@/components/hooks/useSchemaForm';
 
 interface EmbeddedFormProps {
@@ -41,13 +41,11 @@ const EmbeddedForm = ({
   label,
   defaultLinkedClass,
 }: EmbeddedFormProps) => {
-  const parentForm = useFormContext();
-  const propModel = parentForm.model.properties[name];
   const embeddedForm = useEmbeddedForm(name, defaultLinkedClass, { disabled, readOnly });
 
   let content: ReactNode = null;
 
-  if (!value && propModel.nullable && !readOnly && !required) {
+  if (!value && !readOnly && !required) {
     content = (
       <Button
         disabled={disabled}
@@ -65,7 +63,7 @@ const EmbeddedForm = ({
       </FormContext.Provider>
     );
 
-    if (propModel.nullable && !readOnly && value && !required) {
+    if (!readOnly && value && !required) {
       content = (
         <>
           {content}
@@ -82,7 +80,7 @@ const EmbeddedForm = ({
 
   return (
     <Stack spacing={1}>
-      <FormLabel required={required}>{label}</FormLabel>
+      {Boolean(label) && <FormLabel required={required}>{label}</FormLabel>}
       {helperText && <FormHelperText>{helperText}</FormHelperText>}
       {content}
     </Stack>

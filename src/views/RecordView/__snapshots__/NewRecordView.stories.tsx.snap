@@ -338,44 +338,6 @@ exports[`NewCategoryVariant snapshot 1`] = `
                 </div>
               </div>
             </div>
-            <div
-              class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
-            >
-              <label
-                class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                data-shrink="false"
-                for="_r_XXXX_"
-                id="_r_XXXX_-label"
-              >
-                displayName
-              </label>
-              <div
-                class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-              >
-                <textarea
-                  aria-describedby="_r_XXXX_-helper-text"
-                  aria-invalid="false"
-                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                  data-testid="displayName"
-                  disabled=""
-                  id="_r_XXXX_"
-                  name="displayName"
-                  readonly=""
-                />
-                <textarea
-                  aria-hidden="true"
-                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                  readonly=""
-                  tabindex="-1"
-                />
-              </div>
-              <p
-                class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                id="_r_XXXX_-helper-text"
-              >
-                Optional string used for display in the web application. Can be overwritten w/o tracking
-              </p>
-            </div>
           </div>
         </div>
         <div
@@ -443,185 +405,40 @@ exports[`NewCategoryVariant snapshot 1`] = `
                         class="column-layout"
                       >
                         <div
-                          class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
+                          class="column-layout__item column-layout__item--full-width"
                         >
-                          <label
-                            class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                            data-shrink="false"
-                            for="_r_XXXX_"
-                            id="_r_XXXX_-label"
-                          >
-                            comment
-                          </label>
                           <div
-                            class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-                          >
-                            <textarea
-                              aria-describedby="_r_XXXX_-helper-text"
-                              aria-invalid="false"
-                              class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
-                              data-testid="comment"
-                              id="_r_XXXX_"
-                              name="comment"
-                            />
-                            <textarea
-                              aria-hidden="true"
-                              class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
-                              readonly=""
-                              tabindex="-1"
-                            />
-                          </div>
-                          <p
-                            class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                            id="_r_XXXX_-helper-text"
-                          >
-                            <span
-                              aria-hidden="true"
-                              class="notranslate"
-                            >
-                              ​
-                            </span>
-                          </p>
-                        </div>
-                        <div
-                          class="form-templater-radio-wrapper"
-                        >
-                          <fieldset
-                            class="MuiFormControl-root css-XXXX-MuiFormControl-root"
+                            class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
                           >
                             <label
-                              class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root css-XXXX-MuiFormLabel-root"
+                              class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                              data-shrink="false"
+                              for="_r_XXXX_"
+                              id="_r_XXXX_-label"
                             >
-                              germline
+                              comment
                             </label>
                             <div
-                              class="MuiFormGroup-root MuiRadioGroup-root css-XXXX-MuiFormGroup-root"
-                              role="radiogroup"
+                              class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
                             >
-                              <label
-                                class="Mui-disabled MuiFormControlLabel-labelPlacementEnd MuiFormControlLabel-root css-XXXX-MuiFormControlLabel-root"
-                              >
-                                <span
-                                  class="Mui-disabled MuiButtonBase-root MuiRadio-colorPrimary MuiRadio-root PrivateSwitchBase-root css-XXXX-MuiButtonBase-root-MuiSwitchBase-root-MuiRadio-root"
-                                >
-                                  <input
-                                    class="PrivateSwitchBase-input css-XXXX-MuiSwitchBase-root"
-                                    disabled=""
-                                    name="germline"
-                                    readonly=""
-                                    type="radio"
-                                    value="true"
-                                  />
-                                  <span
-                                    class="css-XXXX-MuiRadioButtonIcon-root"
-                                  >
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonUncheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                                      />
-                                    </svg>
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonCheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                                      />
-                                    </svg>
-                                  </span>
-                                </span>
-                                <span
-                                  class="Mui-disabled MuiFormControlLabel-label MuiTypography-body1 MuiTypography-root css-XXXX-MuiTypography-root"
-                                >
-                                  Yes
-                                </span>
-                              </label>
-                              <label
-                                class="Mui-disabled MuiFormControlLabel-labelPlacementEnd MuiFormControlLabel-root css-XXXX-MuiFormControlLabel-root"
-                              >
-                                <span
-                                  class="Mui-disabled MuiButtonBase-root MuiRadio-colorPrimary MuiRadio-root PrivateSwitchBase-root css-XXXX-MuiButtonBase-root-MuiSwitchBase-root-MuiRadio-root"
-                                >
-                                  <input
-                                    class="PrivateSwitchBase-input css-XXXX-MuiSwitchBase-root"
-                                    disabled=""
-                                    name="germline"
-                                    readonly=""
-                                    type="radio"
-                                    value="false"
-                                  />
-                                  <span
-                                    class="css-XXXX-MuiRadioButtonIcon-root"
-                                  >
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonUncheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                                      />
-                                    </svg>
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonCheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                                      />
-                                    </svg>
-                                  </span>
-                                </span>
-                                <span
-                                  class="Mui-disabled MuiFormControlLabel-label MuiTypography-body1 MuiTypography-root css-XXXX-MuiTypography-root"
-                                >
-                                  No
-                                </span>
-                              </label>
+                              <textarea
+                                aria-describedby="_r_XXXX_-helper-text"
+                                aria-invalid="false"
+                                class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                                data-testid="comment"
+                                id="_r_XXXX_"
+                                name="comment"
+                              />
+                              <textarea
+                                aria-hidden="true"
+                                class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                                readonly=""
+                                tabindex="-1"
+                              />
                             </div>
                             <p
-                              class="Mui-disabled MuiFormHelperText-contained MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                            >
-                              Flag to indicate if the variant is germline (vs somatic)
-                            </p>
-                          </fieldset>
-                        </div>
-                        <div
-                          class="MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root option-select"
-                        >
-                          <label
-                            class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                            data-shrink="false"
-                            for="_r_XXXX_"
-                            id="_r_XXXX_-label"
-                          >
-                            zygosity
-                          </label>
-                          <div
-                            class="Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-readOnly MuiInputBase-root MuiSelect-root css-XXXX-MuiInputBase-root-MuiInput-root"
-                          >
-                            <div
-                              aria-expanded="false"
-                              aria-haspopup="listbox"
-                              aria-labelledby="_r_XXXX_-label _r_XXXX_"
-                              class="Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-readOnly MuiSelect-select MuiSelect-standard css-XXXX-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
-                              id="_r_XXXX_"
-                              role="combobox"
-                              tabindex="0"
+                              class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                              id="_r_XXXX_-helper-text"
                             >
                               <span
                                 aria-hidden="true"
@@ -629,18 +446,7 @@ exports[`NewCategoryVariant snapshot 1`] = `
                               >
                                 ​
                               </span>
-                            </div>
-                            <input
-                              aria-hidden="true"
-                              aria-invalid="false"
-                              class="MuiSelect-nativeInput css-XXXX-MuiSelect-nativeInput"
-                              name="zygosity"
-                              tabindex="-1"
-                              value=""
-                            />
-                            <span
-                              class="MuiSelect-icon MuiSelect-iconStandard css-XXXX-MuiNativeSelect-root-MuiSelect-icon"
-                            />
+                            </p>
                           </div>
                         </div>
                       </div>
@@ -1268,44 +1074,6 @@ exports[`NewFeature snapshot 1`] = `
                 >
                   ​
                 </span>
-              </p>
-            </div>
-            <div
-              class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
-            >
-              <label
-                class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                data-shrink="false"
-                for="_r_XXXX_"
-                id="_r_XXXX_-label"
-              >
-                displayName
-              </label>
-              <div
-                class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-              >
-                <textarea
-                  aria-describedby="_r_XXXX_-helper-text"
-                  aria-invalid="false"
-                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                  data-testid="displayName"
-                  disabled=""
-                  id="_r_XXXX_"
-                  name="displayName"
-                  readonly=""
-                />
-                <textarea
-                  aria-hidden="true"
-                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                  readonly=""
-                  tabindex="-1"
-                />
-              </div>
-              <p
-                class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                id="_r_XXXX_-helper-text"
-              >
-                Optional string used for display in the web application. Can be overwritten w/o tracking
               </p>
             </div>
             <div
@@ -3177,44 +2945,6 @@ exports[`NewPositionalVariant snapshot 1`] = `
                 Flag which is optionally used for genomic variants that are not linked to a fixed assembly reference
               </p>
             </div>
-            <div
-              class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
-            >
-              <label
-                class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                data-shrink="false"
-                for="_r_XXXX_"
-                id="_r_XXXX_-label"
-              >
-                displayName
-              </label>
-              <div
-                class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-              >
-                <textarea
-                  aria-describedby="_r_XXXX_-helper-text"
-                  aria-invalid="false"
-                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                  data-testid="displayName"
-                  disabled=""
-                  id="_r_XXXX_"
-                  name="displayName"
-                  readonly=""
-                />
-                <textarea
-                  aria-hidden="true"
-                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                  readonly=""
-                  tabindex="-1"
-                />
-              </div>
-              <p
-                class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                id="_r_XXXX_-helper-text"
-              >
-                Optional string used for display in the web application. Can be overwritten w/o tracking
-              </p>
-            </div>
           </div>
         </div>
         <div
@@ -3282,223 +3012,40 @@ exports[`NewPositionalVariant snapshot 1`] = `
                         class="column-layout"
                       >
                         <div
-                          class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
+                          class="column-layout__item column-layout__item--full-width"
                         >
-                          <label
-                            class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                            data-shrink="false"
-                            for="_r_XXXX_"
-                            id="_r_XXXX_-label"
-                          >
-                            comment
-                          </label>
                           <div
-                            class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-                          >
-                            <textarea
-                              aria-describedby="_r_XXXX_-helper-text"
-                              aria-invalid="false"
-                              class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
-                              data-testid="comment"
-                              id="_r_XXXX_"
-                              name="comment"
-                            />
-                            <textarea
-                              aria-hidden="true"
-                              class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
-                              readonly=""
-                              tabindex="-1"
-                            />
-                          </div>
-                          <p
-                            class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                            id="_r_XXXX_-helper-text"
-                          >
-                            <span
-                              aria-hidden="true"
-                              class="notranslate"
-                            >
-                              ​
-                            </span>
-                          </p>
-                        </div>
-                        <div
-                          class="form-templater-radio-wrapper"
-                        >
-                          <fieldset
-                            class="MuiFormControl-root css-XXXX-MuiFormControl-root"
+                            class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
                           >
                             <label
-                              class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root css-XXXX-MuiFormLabel-root"
+                              class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                              data-shrink="false"
+                              for="_r_XXXX_"
+                              id="_r_XXXX_-label"
                             >
-                              germline
+                              comment
                             </label>
                             <div
-                              class="MuiFormGroup-root MuiRadioGroup-root css-XXXX-MuiFormGroup-root"
-                              role="radiogroup"
+                              class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
                             >
-                              <label
-                                class="Mui-disabled MuiFormControlLabel-labelPlacementEnd MuiFormControlLabel-root css-XXXX-MuiFormControlLabel-root"
-                              >
-                                <span
-                                  class="Mui-disabled MuiButtonBase-root MuiRadio-colorPrimary MuiRadio-root PrivateSwitchBase-root css-XXXX-MuiButtonBase-root-MuiSwitchBase-root-MuiRadio-root"
-                                >
-                                  <input
-                                    class="PrivateSwitchBase-input css-XXXX-MuiSwitchBase-root"
-                                    disabled=""
-                                    name="germline"
-                                    readonly=""
-                                    type="radio"
-                                    value="true"
-                                  />
-                                  <span
-                                    class="css-XXXX-MuiRadioButtonIcon-root"
-                                  >
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonUncheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                                      />
-                                    </svg>
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonCheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                                      />
-                                    </svg>
-                                  </span>
-                                </span>
-                                <span
-                                  class="Mui-disabled MuiFormControlLabel-label MuiTypography-body1 MuiTypography-root css-XXXX-MuiTypography-root"
-                                >
-                                  Yes
-                                </span>
-                              </label>
-                              <label
-                                class="Mui-disabled MuiFormControlLabel-labelPlacementEnd MuiFormControlLabel-root css-XXXX-MuiFormControlLabel-root"
-                              >
-                                <span
-                                  class="Mui-disabled MuiButtonBase-root MuiRadio-colorPrimary MuiRadio-root PrivateSwitchBase-root css-XXXX-MuiButtonBase-root-MuiSwitchBase-root-MuiRadio-root"
-                                >
-                                  <input
-                                    class="PrivateSwitchBase-input css-XXXX-MuiSwitchBase-root"
-                                    disabled=""
-                                    name="germline"
-                                    readonly=""
-                                    type="radio"
-                                    value="false"
-                                  />
-                                  <span
-                                    class="css-XXXX-MuiRadioButtonIcon-root"
-                                  >
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonUncheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                                      />
-                                    </svg>
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonCheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                                      />
-                                    </svg>
-                                  </span>
-                                </span>
-                                <span
-                                  class="Mui-disabled MuiFormControlLabel-label MuiTypography-body1 MuiTypography-root css-XXXX-MuiTypography-root"
-                                >
-                                  No
-                                </span>
-                              </label>
+                              <textarea
+                                aria-describedby="_r_XXXX_-helper-text"
+                                aria-invalid="false"
+                                class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                                data-testid="comment"
+                                id="_r_XXXX_"
+                                name="comment"
+                              />
+                              <textarea
+                                aria-hidden="true"
+                                class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                                readonly=""
+                                tabindex="-1"
+                              />
                             </div>
                             <p
-                              class="Mui-disabled MuiFormHelperText-contained MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                            >
-                              Flag to indicate if the variant is germline (vs somatic)
-                            </p>
-                          </fieldset>
-                        </div>
-                        <div
-                          class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
-                        >
-                          <label
-                            class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                            data-shrink="false"
-                            for="_r_XXXX_"
-                            id="_r_XXXX_-label"
-                          >
-                            hgvsType
-                          </label>
-                          <div
-                            class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-                          >
-                            <textarea
-                              aria-describedby="_r_XXXX_-helper-text"
-                              aria-invalid="false"
-                              class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                              data-testid="hgvsType"
-                              disabled=""
-                              id="_r_XXXX_"
-                              name="hgvsType"
-                              readonly=""
-                            />
-                            <textarea
-                              aria-hidden="true"
-                              class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                              readonly=""
-                              tabindex="-1"
-                            />
-                          </div>
-                          <p
-                            class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                            id="_r_XXXX_-helper-text"
-                          >
-                            the short form of this type to use in building an HGVS-like representation
-                          </p>
-                        </div>
-                        <div
-                          class="MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root option-select"
-                        >
-                          <label
-                            class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                            data-shrink="false"
-                            for="_r_XXXX_"
-                            id="_r_XXXX_-label"
-                          >
-                            zygosity
-                          </label>
-                          <div
-                            class="Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-readOnly MuiInputBase-root MuiSelect-root css-XXXX-MuiInputBase-root-MuiInput-root"
-                          >
-                            <div
-                              aria-expanded="false"
-                              aria-haspopup="listbox"
-                              aria-labelledby="_r_XXXX_-label _r_XXXX_"
-                              class="Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-readOnly MuiSelect-select MuiSelect-standard css-XXXX-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
-                              id="_r_XXXX_"
-                              role="combobox"
-                              tabindex="0"
+                              class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                              id="_r_XXXX_-helper-text"
                             >
                               <span
                                 aria-hidden="true"
@@ -3506,18 +3053,7 @@ exports[`NewPositionalVariant snapshot 1`] = `
                               >
                                 ​
                               </span>
-                            </div>
-                            <input
-                              aria-hidden="true"
-                              aria-invalid="false"
-                              class="MuiSelect-nativeInput css-XXXX-MuiSelect-nativeInput"
-                              name="zygosity"
-                              tabindex="-1"
-                              value=""
-                            />
-                            <span
-                              class="MuiSelect-icon MuiSelect-iconStandard css-XXXX-MuiNativeSelect-root-MuiSelect-icon"
-                            />
+                            </p>
                           </div>
                         </div>
                       </div>
@@ -4606,44 +4142,6 @@ exports[`NewPositionalVariantFusion snapshot 1`] = `
                 Flag which is optionally used for genomic variants that are not linked to a fixed assembly reference
               </p>
             </div>
-            <div
-              class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
-            >
-              <label
-                class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                data-shrink="false"
-                for="_r_XXXX_"
-                id="_r_XXXX_-label"
-              >
-                displayName
-              </label>
-              <div
-                class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-              >
-                <textarea
-                  aria-describedby="_r_XXXX_-helper-text"
-                  aria-invalid="false"
-                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                  data-testid="displayName"
-                  disabled=""
-                  id="_r_XXXX_"
-                  name="displayName"
-                  readonly=""
-                />
-                <textarea
-                  aria-hidden="true"
-                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                  readonly=""
-                  tabindex="-1"
-                />
-              </div>
-              <p
-                class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                id="_r_XXXX_-helper-text"
-              >
-                Optional string used for display in the web application. Can be overwritten w/o tracking
-              </p>
-            </div>
           </div>
         </div>
         <div
@@ -4711,223 +4209,40 @@ exports[`NewPositionalVariantFusion snapshot 1`] = `
                         class="column-layout"
                       >
                         <div
-                          class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
+                          class="column-layout__item column-layout__item--full-width"
                         >
-                          <label
-                            class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                            data-shrink="false"
-                            for="_r_XXXX_"
-                            id="_r_XXXX_-label"
-                          >
-                            comment
-                          </label>
                           <div
-                            class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-                          >
-                            <textarea
-                              aria-describedby="_r_XXXX_-helper-text"
-                              aria-invalid="false"
-                              class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
-                              data-testid="comment"
-                              id="_r_XXXX_"
-                              name="comment"
-                            />
-                            <textarea
-                              aria-hidden="true"
-                              class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
-                              readonly=""
-                              tabindex="-1"
-                            />
-                          </div>
-                          <p
-                            class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                            id="_r_XXXX_-helper-text"
-                          >
-                            <span
-                              aria-hidden="true"
-                              class="notranslate"
-                            >
-                              ​
-                            </span>
-                          </p>
-                        </div>
-                        <div
-                          class="form-templater-radio-wrapper"
-                        >
-                          <fieldset
-                            class="MuiFormControl-root css-XXXX-MuiFormControl-root"
+                            class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
                           >
                             <label
-                              class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root css-XXXX-MuiFormLabel-root"
+                              class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                              data-shrink="false"
+                              for="_r_XXXX_"
+                              id="_r_XXXX_-label"
                             >
-                              germline
+                              comment
                             </label>
                             <div
-                              class="MuiFormGroup-root MuiRadioGroup-root css-XXXX-MuiFormGroup-root"
-                              role="radiogroup"
+                              class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
                             >
-                              <label
-                                class="Mui-disabled MuiFormControlLabel-labelPlacementEnd MuiFormControlLabel-root css-XXXX-MuiFormControlLabel-root"
-                              >
-                                <span
-                                  class="Mui-disabled MuiButtonBase-root MuiRadio-colorPrimary MuiRadio-root PrivateSwitchBase-root css-XXXX-MuiButtonBase-root-MuiSwitchBase-root-MuiRadio-root"
-                                >
-                                  <input
-                                    class="PrivateSwitchBase-input css-XXXX-MuiSwitchBase-root"
-                                    disabled=""
-                                    name="germline"
-                                    readonly=""
-                                    type="radio"
-                                    value="true"
-                                  />
-                                  <span
-                                    class="css-XXXX-MuiRadioButtonIcon-root"
-                                  >
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonUncheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                                      />
-                                    </svg>
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonCheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                                      />
-                                    </svg>
-                                  </span>
-                                </span>
-                                <span
-                                  class="Mui-disabled MuiFormControlLabel-label MuiTypography-body1 MuiTypography-root css-XXXX-MuiTypography-root"
-                                >
-                                  Yes
-                                </span>
-                              </label>
-                              <label
-                                class="Mui-disabled MuiFormControlLabel-labelPlacementEnd MuiFormControlLabel-root css-XXXX-MuiFormControlLabel-root"
-                              >
-                                <span
-                                  class="Mui-disabled MuiButtonBase-root MuiRadio-colorPrimary MuiRadio-root PrivateSwitchBase-root css-XXXX-MuiButtonBase-root-MuiSwitchBase-root-MuiRadio-root"
-                                >
-                                  <input
-                                    class="PrivateSwitchBase-input css-XXXX-MuiSwitchBase-root"
-                                    disabled=""
-                                    name="germline"
-                                    readonly=""
-                                    type="radio"
-                                    value="false"
-                                  />
-                                  <span
-                                    class="css-XXXX-MuiRadioButtonIcon-root"
-                                  >
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonUncheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                                      />
-                                    </svg>
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonCheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                                      />
-                                    </svg>
-                                  </span>
-                                </span>
-                                <span
-                                  class="Mui-disabled MuiFormControlLabel-label MuiTypography-body1 MuiTypography-root css-XXXX-MuiTypography-root"
-                                >
-                                  No
-                                </span>
-                              </label>
+                              <textarea
+                                aria-describedby="_r_XXXX_-helper-text"
+                                aria-invalid="false"
+                                class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                                data-testid="comment"
+                                id="_r_XXXX_"
+                                name="comment"
+                              />
+                              <textarea
+                                aria-hidden="true"
+                                class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                                readonly=""
+                                tabindex="-1"
+                              />
                             </div>
                             <p
-                              class="Mui-disabled MuiFormHelperText-contained MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                            >
-                              Flag to indicate if the variant is germline (vs somatic)
-                            </p>
-                          </fieldset>
-                        </div>
-                        <div
-                          class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
-                        >
-                          <label
-                            class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                            data-shrink="false"
-                            for="_r_XXXX_"
-                            id="_r_XXXX_-label"
-                          >
-                            hgvsType
-                          </label>
-                          <div
-                            class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-                          >
-                            <textarea
-                              aria-describedby="_r_XXXX_-helper-text"
-                              aria-invalid="false"
-                              class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                              data-testid="hgvsType"
-                              disabled=""
-                              id="_r_XXXX_"
-                              name="hgvsType"
-                              readonly=""
-                            />
-                            <textarea
-                              aria-hidden="true"
-                              class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                              readonly=""
-                              tabindex="-1"
-                            />
-                          </div>
-                          <p
-                            class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                            id="_r_XXXX_-helper-text"
-                          >
-                            the short form of this type to use in building an HGVS-like representation
-                          </p>
-                        </div>
-                        <div
-                          class="MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root option-select"
-                        >
-                          <label
-                            class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                            data-shrink="false"
-                            for="_r_XXXX_"
-                            id="_r_XXXX_-label"
-                          >
-                            zygosity
-                          </label>
-                          <div
-                            class="Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-readOnly MuiInputBase-root MuiSelect-root css-XXXX-MuiInputBase-root-MuiInput-root"
-                          >
-                            <div
-                              aria-expanded="false"
-                              aria-haspopup="listbox"
-                              aria-labelledby="_r_XXXX_-label _r_XXXX_"
-                              class="Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-readOnly MuiSelect-select MuiSelect-standard css-XXXX-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
-                              id="_r_XXXX_"
-                              role="combobox"
-                              tabindex="0"
+                              class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                              id="_r_XXXX_-helper-text"
                             >
                               <span
                                 aria-hidden="true"
@@ -4935,18 +4250,7 @@ exports[`NewPositionalVariantFusion snapshot 1`] = `
                               >
                                 ​
                               </span>
-                            </div>
-                            <input
-                              aria-hidden="true"
-                              aria-invalid="false"
-                              class="MuiSelect-nativeInput css-XXXX-MuiSelect-nativeInput"
-                              name="zygosity"
-                              tabindex="-1"
-                              value=""
-                            />
-                            <span
-                              class="MuiSelect-icon MuiSelect-iconStandard css-XXXX-MuiNativeSelect-root-MuiSelect-icon"
-                            />
+                            </p>
                           </div>
                         </div>
                       </div>
@@ -5745,44 +5049,6 @@ exports[`NewPositionalVariantOther snapshot 1`] = `
                 Flag which is optionally used for genomic variants that are not linked to a fixed assembly reference
               </p>
             </div>
-            <div
-              class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
-            >
-              <label
-                class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                data-shrink="false"
-                for="_r_XXXX_"
-                id="_r_XXXX_-label"
-              >
-                displayName
-              </label>
-              <div
-                class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-              >
-                <textarea
-                  aria-describedby="_r_XXXX_-helper-text"
-                  aria-invalid="false"
-                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                  data-testid="displayName"
-                  disabled=""
-                  id="_r_XXXX_"
-                  name="displayName"
-                  readonly=""
-                />
-                <textarea
-                  aria-hidden="true"
-                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                  readonly=""
-                  tabindex="-1"
-                />
-              </div>
-              <p
-                class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                id="_r_XXXX_-helper-text"
-              >
-                Optional string used for display in the web application. Can be overwritten w/o tracking
-              </p>
-            </div>
           </div>
         </div>
         <div
@@ -5850,223 +5116,40 @@ exports[`NewPositionalVariantOther snapshot 1`] = `
                         class="column-layout"
                       >
                         <div
-                          class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
+                          class="column-layout__item column-layout__item--full-width"
                         >
-                          <label
-                            class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                            data-shrink="false"
-                            for="_r_XXXX_"
-                            id="_r_XXXX_-label"
-                          >
-                            comment
-                          </label>
                           <div
-                            class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-                          >
-                            <textarea
-                              aria-describedby="_r_XXXX_-helper-text"
-                              aria-invalid="false"
-                              class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
-                              data-testid="comment"
-                              id="_r_XXXX_"
-                              name="comment"
-                            />
-                            <textarea
-                              aria-hidden="true"
-                              class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
-                              readonly=""
-                              tabindex="-1"
-                            />
-                          </div>
-                          <p
-                            class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                            id="_r_XXXX_-helper-text"
-                          >
-                            <span
-                              aria-hidden="true"
-                              class="notranslate"
-                            >
-                              ​
-                            </span>
-                          </p>
-                        </div>
-                        <div
-                          class="form-templater-radio-wrapper"
-                        >
-                          <fieldset
-                            class="MuiFormControl-root css-XXXX-MuiFormControl-root"
+                            class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
                           >
                             <label
-                              class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root css-XXXX-MuiFormLabel-root"
+                              class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                              data-shrink="false"
+                              for="_r_XXXX_"
+                              id="_r_XXXX_-label"
                             >
-                              germline
+                              comment
                             </label>
                             <div
-                              class="MuiFormGroup-root MuiRadioGroup-root css-XXXX-MuiFormGroup-root"
-                              role="radiogroup"
+                              class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
                             >
-                              <label
-                                class="Mui-disabled MuiFormControlLabel-labelPlacementEnd MuiFormControlLabel-root css-XXXX-MuiFormControlLabel-root"
-                              >
-                                <span
-                                  class="Mui-disabled MuiButtonBase-root MuiRadio-colorPrimary MuiRadio-root PrivateSwitchBase-root css-XXXX-MuiButtonBase-root-MuiSwitchBase-root-MuiRadio-root"
-                                >
-                                  <input
-                                    class="PrivateSwitchBase-input css-XXXX-MuiSwitchBase-root"
-                                    disabled=""
-                                    name="germline"
-                                    readonly=""
-                                    type="radio"
-                                    value="true"
-                                  />
-                                  <span
-                                    class="css-XXXX-MuiRadioButtonIcon-root"
-                                  >
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonUncheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                                      />
-                                    </svg>
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonCheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                                      />
-                                    </svg>
-                                  </span>
-                                </span>
-                                <span
-                                  class="Mui-disabled MuiFormControlLabel-label MuiTypography-body1 MuiTypography-root css-XXXX-MuiTypography-root"
-                                >
-                                  Yes
-                                </span>
-                              </label>
-                              <label
-                                class="Mui-disabled MuiFormControlLabel-labelPlacementEnd MuiFormControlLabel-root css-XXXX-MuiFormControlLabel-root"
-                              >
-                                <span
-                                  class="Mui-disabled MuiButtonBase-root MuiRadio-colorPrimary MuiRadio-root PrivateSwitchBase-root css-XXXX-MuiButtonBase-root-MuiSwitchBase-root-MuiRadio-root"
-                                >
-                                  <input
-                                    class="PrivateSwitchBase-input css-XXXX-MuiSwitchBase-root"
-                                    disabled=""
-                                    name="germline"
-                                    readonly=""
-                                    type="radio"
-                                    value="false"
-                                  />
-                                  <span
-                                    class="css-XXXX-MuiRadioButtonIcon-root"
-                                  >
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonUncheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                                      />
-                                    </svg>
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonCheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                                      />
-                                    </svg>
-                                  </span>
-                                </span>
-                                <span
-                                  class="Mui-disabled MuiFormControlLabel-label MuiTypography-body1 MuiTypography-root css-XXXX-MuiTypography-root"
-                                >
-                                  No
-                                </span>
-                              </label>
+                              <textarea
+                                aria-describedby="_r_XXXX_-helper-text"
+                                aria-invalid="false"
+                                class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                                data-testid="comment"
+                                id="_r_XXXX_"
+                                name="comment"
+                              />
+                              <textarea
+                                aria-hidden="true"
+                                class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                                readonly=""
+                                tabindex="-1"
+                              />
                             </div>
                             <p
-                              class="Mui-disabled MuiFormHelperText-contained MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                            >
-                              Flag to indicate if the variant is germline (vs somatic)
-                            </p>
-                          </fieldset>
-                        </div>
-                        <div
-                          class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
-                        >
-                          <label
-                            class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                            data-shrink="false"
-                            for="_r_XXXX_"
-                            id="_r_XXXX_-label"
-                          >
-                            hgvsType
-                          </label>
-                          <div
-                            class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-                          >
-                            <textarea
-                              aria-describedby="_r_XXXX_-helper-text"
-                              aria-invalid="false"
-                              class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                              data-testid="hgvsType"
-                              disabled=""
-                              id="_r_XXXX_"
-                              name="hgvsType"
-                              readonly=""
-                            />
-                            <textarea
-                              aria-hidden="true"
-                              class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                              readonly=""
-                              tabindex="-1"
-                            />
-                          </div>
-                          <p
-                            class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                            id="_r_XXXX_-helper-text"
-                          >
-                            the short form of this type to use in building an HGVS-like representation
-                          </p>
-                        </div>
-                        <div
-                          class="MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root option-select"
-                        >
-                          <label
-                            class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                            data-shrink="false"
-                            for="_r_XXXX_"
-                            id="_r_XXXX_-label"
-                          >
-                            zygosity
-                          </label>
-                          <div
-                            class="Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-readOnly MuiInputBase-root MuiSelect-root css-XXXX-MuiInputBase-root-MuiInput-root"
-                          >
-                            <div
-                              aria-expanded="false"
-                              aria-haspopup="listbox"
-                              aria-labelledby="_r_XXXX_-label _r_XXXX_"
-                              class="Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-readOnly MuiSelect-select MuiSelect-standard css-XXXX-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
-                              id="_r_XXXX_"
-                              role="combobox"
-                              tabindex="0"
+                              class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                              id="_r_XXXX_-helper-text"
                             >
                               <span
                                 aria-hidden="true"
@@ -6074,18 +5157,7 @@ exports[`NewPositionalVariantOther snapshot 1`] = `
                               >
                                 ​
                               </span>
-                            </div>
-                            <input
-                              aria-hidden="true"
-                              aria-invalid="false"
-                              class="MuiSelect-nativeInput css-XXXX-MuiSelect-nativeInput"
-                              name="zygosity"
-                              tabindex="-1"
-                              value=""
-                            />
-                            <span
-                              class="MuiSelect-icon MuiSelect-iconStandard css-XXXX-MuiNativeSelect-root-MuiSelect-icon"
-                            />
+                            </p>
                           </div>
                         </div>
                       </div>
@@ -6736,44 +5808,6 @@ exports[`NewPositionalVariantSubstitution snapshot 1`] = `
                 Flag which is optionally used for genomic variants that are not linked to a fixed assembly reference
               </p>
             </div>
-            <div
-              class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
-            >
-              <label
-                class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                data-shrink="false"
-                for="_r_XXXX_"
-                id="_r_XXXX_-label"
-              >
-                displayName
-              </label>
-              <div
-                class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-              >
-                <textarea
-                  aria-describedby="_r_XXXX_-helper-text"
-                  aria-invalid="false"
-                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                  data-testid="displayName"
-                  disabled=""
-                  id="_r_XXXX_"
-                  name="displayName"
-                  readonly=""
-                />
-                <textarea
-                  aria-hidden="true"
-                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                  readonly=""
-                  tabindex="-1"
-                />
-              </div>
-              <p
-                class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                id="_r_XXXX_-helper-text"
-              >
-                Optional string used for display in the web application. Can be overwritten w/o tracking
-              </p>
-            </div>
           </div>
         </div>
         <div
@@ -6841,223 +5875,40 @@ exports[`NewPositionalVariantSubstitution snapshot 1`] = `
                         class="column-layout"
                       >
                         <div
-                          class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
+                          class="column-layout__item column-layout__item--full-width"
                         >
-                          <label
-                            class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                            data-shrink="false"
-                            for="_r_XXXX_"
-                            id="_r_XXXX_-label"
-                          >
-                            comment
-                          </label>
                           <div
-                            class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-                          >
-                            <textarea
-                              aria-describedby="_r_XXXX_-helper-text"
-                              aria-invalid="false"
-                              class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
-                              data-testid="comment"
-                              id="_r_XXXX_"
-                              name="comment"
-                            />
-                            <textarea
-                              aria-hidden="true"
-                              class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
-                              readonly=""
-                              tabindex="-1"
-                            />
-                          </div>
-                          <p
-                            class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                            id="_r_XXXX_-helper-text"
-                          >
-                            <span
-                              aria-hidden="true"
-                              class="notranslate"
-                            >
-                              ​
-                            </span>
-                          </p>
-                        </div>
-                        <div
-                          class="form-templater-radio-wrapper"
-                        >
-                          <fieldset
-                            class="MuiFormControl-root css-XXXX-MuiFormControl-root"
+                            class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
                           >
                             <label
-                              class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root css-XXXX-MuiFormLabel-root"
+                              class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                              data-shrink="false"
+                              for="_r_XXXX_"
+                              id="_r_XXXX_-label"
                             >
-                              germline
+                              comment
                             </label>
                             <div
-                              class="MuiFormGroup-root MuiRadioGroup-root css-XXXX-MuiFormGroup-root"
-                              role="radiogroup"
+                              class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
                             >
-                              <label
-                                class="Mui-disabled MuiFormControlLabel-labelPlacementEnd MuiFormControlLabel-root css-XXXX-MuiFormControlLabel-root"
-                              >
-                                <span
-                                  class="Mui-disabled MuiButtonBase-root MuiRadio-colorPrimary MuiRadio-root PrivateSwitchBase-root css-XXXX-MuiButtonBase-root-MuiSwitchBase-root-MuiRadio-root"
-                                >
-                                  <input
-                                    class="PrivateSwitchBase-input css-XXXX-MuiSwitchBase-root"
-                                    disabled=""
-                                    name="germline"
-                                    readonly=""
-                                    type="radio"
-                                    value="true"
-                                  />
-                                  <span
-                                    class="css-XXXX-MuiRadioButtonIcon-root"
-                                  >
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonUncheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                                      />
-                                    </svg>
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonCheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                                      />
-                                    </svg>
-                                  </span>
-                                </span>
-                                <span
-                                  class="Mui-disabled MuiFormControlLabel-label MuiTypography-body1 MuiTypography-root css-XXXX-MuiTypography-root"
-                                >
-                                  Yes
-                                </span>
-                              </label>
-                              <label
-                                class="Mui-disabled MuiFormControlLabel-labelPlacementEnd MuiFormControlLabel-root css-XXXX-MuiFormControlLabel-root"
-                              >
-                                <span
-                                  class="Mui-disabled MuiButtonBase-root MuiRadio-colorPrimary MuiRadio-root PrivateSwitchBase-root css-XXXX-MuiButtonBase-root-MuiSwitchBase-root-MuiRadio-root"
-                                >
-                                  <input
-                                    class="PrivateSwitchBase-input css-XXXX-MuiSwitchBase-root"
-                                    disabled=""
-                                    name="germline"
-                                    readonly=""
-                                    type="radio"
-                                    value="false"
-                                  />
-                                  <span
-                                    class="css-XXXX-MuiRadioButtonIcon-root"
-                                  >
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonUncheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
-                                      />
-                                    </svg>
-                                    <svg
-                                      aria-hidden="true"
-                                      class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root-MuiRadioButtonIcon-root"
-                                      data-testid="RadioButtonCheckedIcon"
-                                      focusable="false"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"
-                                      />
-                                    </svg>
-                                  </span>
-                                </span>
-                                <span
-                                  class="Mui-disabled MuiFormControlLabel-label MuiTypography-body1 MuiTypography-root css-XXXX-MuiTypography-root"
-                                >
-                                  No
-                                </span>
-                              </label>
+                              <textarea
+                                aria-describedby="_r_XXXX_-helper-text"
+                                aria-invalid="false"
+                                class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                                data-testid="comment"
+                                id="_r_XXXX_"
+                                name="comment"
+                              />
+                              <textarea
+                                aria-hidden="true"
+                                class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                                readonly=""
+                                tabindex="-1"
+                              />
                             </div>
                             <p
-                              class="Mui-disabled MuiFormHelperText-contained MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                            >
-                              Flag to indicate if the variant is germline (vs somatic)
-                            </p>
-                          </fieldset>
-                        </div>
-                        <div
-                          class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
-                        >
-                          <label
-                            class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                            data-shrink="false"
-                            for="_r_XXXX_"
-                            id="_r_XXXX_-label"
-                          >
-                            hgvsType
-                          </label>
-                          <div
-                            class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-                          >
-                            <textarea
-                              aria-describedby="_r_XXXX_-helper-text"
-                              aria-invalid="false"
-                              class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                              data-testid="hgvsType"
-                              disabled=""
-                              id="_r_XXXX_"
-                              name="hgvsType"
-                              readonly=""
-                            />
-                            <textarea
-                              aria-hidden="true"
-                              class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                              readonly=""
-                              tabindex="-1"
-                            />
-                          </div>
-                          <p
-                            class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                            id="_r_XXXX_-helper-text"
-                          >
-                            the short form of this type to use in building an HGVS-like representation
-                          </p>
-                        </div>
-                        <div
-                          class="MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root option-select"
-                        >
-                          <label
-                            class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                            data-shrink="false"
-                            for="_r_XXXX_"
-                            id="_r_XXXX_-label"
-                          >
-                            zygosity
-                          </label>
-                          <div
-                            class="Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-readOnly MuiInputBase-root MuiSelect-root css-XXXX-MuiInputBase-root-MuiInput-root"
-                          >
-                            <div
-                              aria-expanded="false"
-                              aria-haspopup="listbox"
-                              aria-labelledby="_r_XXXX_-label _r_XXXX_"
-                              class="Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-readOnly MuiSelect-select MuiSelect-standard css-XXXX-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
-                              id="_r_XXXX_"
-                              role="combobox"
-                              tabindex="0"
+                              class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                              id="_r_XXXX_-helper-text"
                             >
                               <span
                                 aria-hidden="true"
@@ -7065,18 +5916,7 @@ exports[`NewPositionalVariantSubstitution snapshot 1`] = `
                               >
                                 ​
                               </span>
-                            </div>
-                            <input
-                              aria-hidden="true"
-                              aria-invalid="false"
-                              class="MuiSelect-nativeInput css-XXXX-MuiSelect-nativeInput"
-                              name="zygosity"
-                              tabindex="-1"
-                              value=""
-                            />
-                            <span
-                              class="MuiSelect-icon MuiSelect-iconStandard css-XXXX-MuiNativeSelect-root-MuiSelect-icon"
-                            />
+                            </p>
                           </div>
                         </div>
                       </div>
@@ -8946,44 +7786,6 @@ exports[`NewSourceAsAdmin snapshot 1`] = `
                 >
                   ​
                 </span>
-              </p>
-            </div>
-            <div
-              class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
-            >
-              <label
-                class="Mui-disabled MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                data-shrink="false"
-                for="_r_XXXX_"
-                id="_r_XXXX_-label"
-              >
-                displayName
-              </label>
-              <div
-                class="Mui-disabled Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-              >
-                <textarea
-                  aria-describedby="_r_XXXX_-helper-text"
-                  aria-invalid="false"
-                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                  data-testid="displayName"
-                  disabled=""
-                  id="_r_XXXX_"
-                  name="displayName"
-                  readonly=""
-                />
-                <textarea
-                  aria-hidden="true"
-                  class="Mui-disabled Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
-                  readonly=""
-                  tabindex="-1"
-                />
-              </div>
-              <p
-                class="Mui-disabled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                id="_r_XXXX_-helper-text"
-              >
-                Optional string used for display in the web application. Can be overwritten w/o tracking
               </p>
             </div>
             <div

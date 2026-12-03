@@ -39,7 +39,9 @@ function MockProvider({
     model: {
       name: 'Mock',
       properties: {
-        [name]: { name, type: 'string' as const, ...model },
+        [name]: {
+          mandatory: true, name, type: 'string' as const, ...model,
+        },
       },
     },
     disabled: false,
@@ -66,8 +68,9 @@ const meta = preview.type<{ args: CustomArgs }>().meta({
   },
   render: (args) => {
     const {
-      value, errorMessage, name, formVariant, model, ...rest
+      value, errorMessage, name, formVariant, model, required, ...rest
     } = args;
+    const isRequired = required ?? Boolean(model?.mandatory && formVariant !== FORM_VARIANT.SEARCH);
     return (
       <MockProvider
         errorMessage={errorMessage}
@@ -77,13 +80,22 @@ const meta = preview.type<{ args: CustomArgs }>().meta({
         value={value}
       >
         {/* eslint-disable-next-line react/jsx-props-no-spreading */}
-        <Component {...rest} name={name} />
+        <Component {...rest} name={name} required={isRequired} value={value} />
       </MockProvider>
     );
   },
 });
 
 export const NoVariantEmpty = meta.story();
+
+export const OptionalEmpty = NoVariantEmpty.extend({
+  args: { model: { ...break1StartModel, mandatory: false } },
+});
+
+OptionalEmpty.test('adds the embedded value', async ({ args, canvas, userEvent }) => {
+  await userEvent.click(canvas.getByRole('button', { name: 'Add' }));
+  expect(args.onChange).toHaveBeenCalledWith({ target: { name: 'break1Start', value: { '@class': 'GenomicPosition' } } });
+});
 
 export const GenomicPositionVariant = meta.story({
   args: {
@@ -95,6 +107,15 @@ export const GenomicPositionVariantWithValue = GenomicPositionVariant.extend({
   args: {
     value: { '@class': 'GenomicPosition', pos: 400 },
   },
+});
+
+export const OptionalWithValue = GenomicPositionVariantWithValue.extend({
+  args: { model: { ...break1StartModel, mandatory: false } },
+});
+
+OptionalWithValue.test('removes the embedded value', async ({ args, canvas, userEvent }) => {
+  await userEvent.click(canvas.getByRole('button', { name: 'Remove' }));
+  expect(args.onChange).toHaveBeenCalledWith({ target: { name: 'break1Start', value: null } });
 });
 
 export const GenomicPositionVariantDisabled = GenomicPositionVariantWithValue.extend({

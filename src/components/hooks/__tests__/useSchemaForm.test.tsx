@@ -72,50 +72,55 @@ describe('useSchemaForm', () => {
   });
 
   describe('initial state', () => {
-    test('applies defaults, generated defaults and empty embedded records for new forms', () => {
-      const state = renderForm(makeModel(), FORM_VARIANT.NEW).result.current;
+    type DefaultCase = [string, Model['properties'][string], unknown, unknown];
+    const defaultCases: DefaultCase[] = [
+      ['uses the default when the value is undefined', { name: 'field', type: 'string', default: 'abc' }, undefined, 'abc'],
+      ['uses the default when the value is null', {
+        name: 'field', type: 'string', nullable: false, default: 'abc',
+      }, null, 'abc'],
+      ['generates a default when the value is undefined', { name: 'field', type: 'string', generateDefault: () => 'generated' }, undefined, 'generated'],
+      ['leaves an optional embedded field empty', {
+        name: 'field', type: 'embedded', linkedClass: 'GenomicPosition', nullable: false,
+      }, undefined, undefined],
+      ['initializes a mandatory embedded field', {
+        name: 'field', type: 'embedded', linkedClass: 'GenomicPosition', mandatory: true,
+      }, undefined, { '@class': 'GenomicPosition' }],
+      ['keeps a provided value instead of using the default', {
+        name: 'field', type: 'string', mandatory: true, default: 'abc',
+      }, 'given', 'given'],
+      ['does not generate a default for a read-only field', {
+        name: 'field', type: 'string', mandatory: true, readOnly: true, generateDefault: () => 'generated',
+      }, undefined, undefined],
+    ];
 
-      expect(state.content).toEqual({
-        name: 'abc',
-        slug: 'slug-abc',
-        start: { '@class': 'GenomicPosition' },
-        other: undefined,
-      });
+    test.each(defaultCases)('%s', (_, property, initialValue, expected) => {
+      const properties = { [property.name]: property };
+      const initialRecord = initialValue === undefined ? undefined : { [property.name]: initialValue };
+      const state = renderForm({ name: 'Mock', properties }, FORM_VARIANT.NEW, initialRecord).result.current;
+
+      expect(state.content).toStrictEqual({ [property.name]: expected });
       expect(state.variant).toBe(FORM_VARIANT.NEW);
       expect(state.isDirty).toBe(false);
     });
 
-    test('keeps provided values instead of defaults', () => {
-      const state = renderForm(makeModel(), FORM_VARIANT.NEW, { name: 'given' }).result.current;
-
-      expect(state.content.name).toBe('given');
-      expect(state.content.slug).toBe('slug-given');
-    });
-
-    test('replaces null with the default only for non-nullable properties', () => {
+    test('generates a default from another defaulted field', () => {
       const model = makeModel();
-      model.properties.other.nullable = true;
-      model.properties.other.default = 'fallback';
-      const state = renderForm(model, FORM_VARIANT.NEW, { name: null, other: null }).result.current;
-
-      expect(state.content.name).toBe('abc');
-      expect(state.content.other).toBeNull();
-    });
-
-    test('does not default read-only or generated properties', () => {
-      const model = makeModel();
-      model.properties.name.readOnly = true;
-      model.properties.slug.generated = true;
+      model.properties.name.mandatory = true;
+      model.properties.slug.mandatory = true;
       const state = renderForm(model, FORM_VARIANT.NEW).result.current;
 
-      expect(state.content.name).toBeUndefined();
-      expect(state.content.slug).toBeUndefined();
+      expect(state.content.name).toBe('abc');
+      expect(state.content.slug).toBe('slug-abc');
     });
 
     test('does not apply defaults for edit forms and marks them dirty', () => {
-      const state = renderForm(makeModel(), FORM_VARIANT.EDIT, { other: 'value' }).result.current;
+      const model = makeModel();
+      model.properties.name.mandatory = true;
+      model.properties.slug.mandatory = true;
+      const state = renderForm(model, FORM_VARIANT.EDIT, { other: 'value' }).result.current;
 
       expect(state.content.name).toBeUndefined();
+      expect(state.content.slug).toBeUndefined();
       expect(state.content.other).toBe('value');
       expect(state.isDirty).toBe(true);
     });
@@ -157,9 +162,11 @@ describe('useSchemaForm', () => {
       const model = makeModel();
       model.properties.other.mandatory = true;
       const form = renderForm(model, FORM_VARIANT.NEW);
-      update(form, { other: 'changed' });
+      update(form, { other: '' });
 
       expect(form.result.current.isDirty).toBe(true);
+      expect(form.result.current.validation.valid).toBe(false);
+      expect(form.result.current.validation.properties?.other.message).toBe('Required Value');
 
       form.rerender({ model, variant: FORM_VARIANT.VIEW, initialValue: { other: 'fresh' } });
       const state = form.result.current;
@@ -174,6 +181,7 @@ describe('useSchemaForm', () => {
     test('marks the form dirty without changing content', () => {
       const form = renderForm(makeModel(), FORM_VARIANT.NEW);
       const initial = form.result.current;
+      expect(initial.isDirty).toBe(false);
       act(() => initial.setDirty(true));
       const state = form.result.current;
 
@@ -196,6 +204,7 @@ describe('useSchemaForm', () => {
       ['updateFieldEvent', (form: Form) => form.updateFieldEvent({ target: { name: 'other', value: 'value' } })],
     ])('%s sets the value and marks the form dirty', (_, change) => {
       const form = renderForm(makeModel(), FORM_VARIANT.NEW);
+      expect(form.result.current.isDirty).toBe(false);
       act(() => change(form.result.current));
 
       expect(form.result.current.content.other).toBe('value');
@@ -212,7 +221,6 @@ describe('useSchemaForm', () => {
 
     test('revalidates the updated values', () => {
       const model = makeModel();
-      model.properties.start.nullable = true;
       model.properties.other.mandatory = true;
       const form = renderForm(model, FORM_VARIANT.NEW);
 
@@ -225,13 +233,20 @@ describe('useSchemaForm', () => {
       expect(update(form, { other: '' }).validation.valid).toBe(false);
     });
 
-    test.each([
-      ['an existing', FORM_VARIANT.NEW],
-      ['a missing', FORM_VARIANT.EDIT],
-    ])('dotted paths update %s embedded record', (_, variant) => {
-      const state = update(renderForm(makeModel(), variant, {}), { 'start.pos': 5 });
+    test('dotted paths update an existing embedded record without losing other properties', () => {
+      const model = makeModel();
+      model.properties.start.linkedClass = 'Position';
+      const form = renderForm(model, FORM_VARIANT.NEW, { start: { '@class': 'ProteinPosition', pos: 1, refAA: 'D' } });
 
-      expect(state.content.start).toEqual({ '@class': 'GenomicPosition', pos: 5 });
+      expect(form.result.current.content.start).toEqual({ '@class': 'ProteinPosition', pos: 1, refAA: 'D' });
+      expect(update(form, { 'start.pos': 5 }).content.start).toEqual({ '@class': 'ProteinPosition', pos: 5, refAA: 'D' });
+    });
+
+    test('dotted paths create a missing embedded record', () => {
+      const form = renderForm(makeModel(), FORM_VARIANT.EDIT, {});
+
+      expect(form.result.current.content.start).toBeUndefined();
+      expect(update(form, { 'start.pos': 5 }).content.start).toEqual({ '@class': 'GenomicPosition', pos: 5 });
     });
 
     test('rebuilds displayNameTemplate when a template input changes', () => {
@@ -291,9 +306,10 @@ describe('useSchemaForm', () => {
       });
 
       test('allows clearing an embedded record', () => {
-        const state = update(renderForm(makeModel(), FORM_VARIANT.NEW), { start: null });
+        const form = renderForm(makeModel(), FORM_VARIANT.NEW, { start: { '@class': 'GenomicPosition', pos: 1 } });
 
-        expect(state.content.start).toBeNull();
+        expect(form.result.current.content.start).toEqual({ '@class': 'GenomicPosition', pos: 1 });
+        expect(update(form, { start: null }).content.start).toBeNull();
       });
 
       test('leaves the value alone when the resolved class is abstract', () => {
@@ -309,9 +325,7 @@ describe('useSchemaForm', () => {
   describe('additionalValidationFn', () => {
     test('makes the form invalid and sets the message when it returns an error', () => {
       const additionalValidationFn = vi.fn((content) => (content.other === 'bad' ? 'other is bad' : ''));
-      const model = makeModel();
-      model.properties.start.nullable = true;
-      const form = renderForm(model, FORM_VARIANT.NEW, { other: 'ok' }, { additionalValidationFn });
+      const form = renderForm(makeModel(), FORM_VARIANT.NEW, { other: 'ok' }, { additionalValidationFn });
 
       expect(form.result.current.validation).toMatchObject({ valid: true, message: '' });
 
@@ -473,7 +487,9 @@ describe('useSchemaForm', () => {
 
     test('removes the overrides again when the condition stops being met', () => {
       const form = renderForm(conditionalModel(), FORM_VARIANT.NEW);
-      update(form, { kind: 'special' });
+      const special = update(form, { kind: 'special' });
+      expect(special.model.properties.detail.mandatory).toBe(true);
+      expect(special.validation.valid).toBe(false);
       const ordinary = update(form, { kind: 'ordinary' });
 
       expect(ordinary.model.properties.detail.mandatory).toBeUndefined();
@@ -494,8 +510,10 @@ describe('useSchemaForm', () => {
       const second = conditionalModel();
       const originalProperties = second.properties;
       const form = renderForm(first, FORM_VARIANT.NEW, { kind: 'special' });
+      expect(form.result.current.model.properties.detail.mandatory).toBe(true);
       form.rerender({ model: second, variant: FORM_VARIANT.NEW, initialValue: { kind: 'special' } });
 
+      expect(form.result.current.model.properties.detail.mandatory).toBe(true);
       expect(second.properties).toBe(originalProperties);
       expect(second.properties.detail.mandatory).toBeUndefined();
     });
@@ -506,8 +524,11 @@ describe('shouldHideField', () => {
   type Prop = Parameters<typeof shouldHideField>[1];
   const prop = (overrides: Partial<Prop> = {}) => ({ name: 'prop', type: 'string', ...overrides }) as Prop;
 
-  test.each([true, false])('uses the explicit hide flag (%s) when set', (hide) => {
-    expect(shouldHideField(FORM_VARIANT.VIEW, prop({ hide, generated: true }), '')).toBe(hide);
+  test.each([
+    [true, FORM_VARIANT.EDIT, false, 'value'],
+    [false, FORM_VARIANT.VIEW, true, ''],
+  ])('uses the explicit hide flag (%s) when set', (hide, variant, readOnly, value) => {
+    expect(shouldHideField(variant, prop({ hide, readOnly }), value)).toBe(hide);
   });
 
   test.each([
@@ -519,7 +540,7 @@ describe('shouldHideField', () => {
     [FORM_VARIANT.EDIT, false, undefined, false],
     [FORM_VARIANT.VIEW, false, undefined, true],
     [FORM_VARIANT.VIEW, false, 'value', false],
-  ])('%s form with generated=%s and value=%s is hidden: %s', (variant, generated, value, expected) => {
-    expect(Boolean(shouldHideField(variant, prop({ generated }), value))).toBe(expected);
+  ])('%s form with readOnly=%s and value=%s is hidden: %s', (variant, readOnly, value, expected) => {
+    expect(Boolean(shouldHideField(variant, prop({ readOnly }), value))).toBe(expected);
   });
 });

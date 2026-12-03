@@ -48,10 +48,10 @@ export function useFormField(name: string, options?: { label?: string, disabled?
 
   const value = form.content[name];
 
-  const generated = Boolean(model.generated && form.variant !== FORM_VARIANT.SEARCH);
+  const readOnly = Boolean(model.readOnly && form.variant !== FORM_VARIANT.SEARCH);
   const mandatory = Boolean(model.mandatory && form.variant !== FORM_VARIANT.SEARCH);
   const validation = form.validation.properties?.[name] ?? { valid: true };
-  const errorFlag = Boolean(!validation.valid && !generated && form.isDirty);
+  const errorFlag = Boolean(!validation.valid && !readOnly && form.isDirty);
 
   let helperText: string | undefined;
 
@@ -70,13 +70,13 @@ export function useFormField(name: string, options?: { label?: string, disabled?
   }
 
   const props = {
-    disabled: (model.readOnly || generated || form.disabled || (form.model.isEdge && form.variant === FORM_VARIANT.EDIT)) && form.variant !== FORM_VARIANT.VIEW || options?.disabled,
+    disabled: (readOnly || form.disabled || (form.model.isEdge && form.variant === FORM_VARIANT.EDIT)) && form.variant !== FORM_VARIANT.VIEW || options?.disabled,
     label: label || name,
     name,
     required: mandatory,
     onChange: updateFieldEvent,
     value,
-    readOnly: model.readOnly || generated || form.variant === FORM_VARIANT.VIEW,
+    readOnly: readOnly || form.variant === FORM_VARIANT.VIEW,
     error: errorFlag,
     helperText,
   } satisfies SharedProps<[

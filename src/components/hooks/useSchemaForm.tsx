@@ -144,12 +144,12 @@ export function reducer<T extends ACTION_TYPE>(draft: ReducerState, action: Acti
       propsToValidate.push(prop.name);
       let value = draft.content?.[prop.name];
 
-      if ((value === undefined || (value === null && !prop.nullable)) && payload.variant === FORM_VARIANT.NEW && !prop.readOnly && !prop.generated) {
+      if ((value === undefined || value === null) && payload.variant === FORM_VARIANT.NEW && !prop.readOnly) {
         if (prop.default !== undefined) {
           value = prop.default;
         } else if (prop.generateDefault) {
           value = prop.generateDefault(draft.content);
-        } else if (!prop.nullable && prop.type === 'embedded' && prop.linkedClass) {
+        } else if (prop.mandatory && prop.type === 'embedded' && prop.linkedClass) {
           value = { '@class': prop.linkedClass };
         }
       } else if (value && prop.type === 'embedded' && prop.linkedClass) {
@@ -264,8 +264,8 @@ export function shouldHideField(
   const isEmpty = value === '' || value === null || value === undefined;
 
   return prop.hide ?? (
-    (variant === FORM_VARIANT.NEW && prop.generated)
-    || (variant === FORM_VARIANT.EDIT && prop.generated && isEmpty)
+    (variant === FORM_VARIANT.NEW && prop.readOnly)
+    || (variant === FORM_VARIANT.EDIT && prop.readOnly && isEmpty)
     || (variant === FORM_VARIANT.VIEW && isEmpty)
   );
 }

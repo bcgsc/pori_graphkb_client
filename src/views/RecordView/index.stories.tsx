@@ -144,7 +144,9 @@ export const ViewPositionalVariant = meta.story({
   },
   beforeEach({ msw }) {
     msw.use(
-      http.gkb.query(() => []),
+      http.gkb.query((body) => (body.target === 'Vocabulary'
+        ? [{ '@rid': '#145:32', '@class': 'Vocabulary', displayName: 'missense mutation' }]
+        : [])),
       http.gkb.get('/api/positionalvariants/157:106045', () => HttpResponse.json({
         result: {
           '@class': 'PositionalVariant',
@@ -172,7 +174,17 @@ export const ViewPositionalVariant = meta.story({
           },
           break1Repr: 'p.D411',
           updatedAt: 1775068561621,
-          reference2: null,
+          reference2: {
+            displayName: 'KRAS',
+            '@class': 'Feature',
+            '@rid': '#128:89339',
+          },
+          break2Start: {
+            pos: 12,
+            refAA: 'G',
+            '@class': 'ProteinPosition',
+          },
+          break2Repr: 'p.G12',
         },
       })),
     );
@@ -189,6 +201,14 @@ export const ViewPositionalVariantOptionalFieldsExpanded = ViewPositionalVariant
 
 export const EditPositionalVariant = ViewPositionalVariant.extend({
   args: { path: '/edit/PositionalVariant/157:106045' },
+});
+
+EditPositionalVariant.test('warns about stored values which will be cleared', async ({ canvas, userEvent, step }) => {
+  await hasFinishedLoading({ canvas, step });
+  await selectOption(canvas, userEvent, /^type/i, /^missense mutation/i);
+  const warning = await canvas.findByText(/will be removed when the changes are submitted/i);
+  await expect(warning).toHaveTextContent('reference2');
+  await expect(warning).toHaveTextContent('break2Start');
 });
 
 export const ViewStatement = meta.story({

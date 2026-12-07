@@ -156,6 +156,11 @@ function FormErrors() {
       {form.validation.message && (
         <Alert severity="error">{form.validation.message}</Alert>
       )}
+      {form.validation.valid && Boolean(form.clearedFields?.length) && (
+        <Alert severity="warning">
+          {`The following fields do not apply to this record and their current values will be removed when the changes are submitted: ${form.clearedFields?.join(', ')}`}
+        </Alert>
+      )}
     </>
   );
 }

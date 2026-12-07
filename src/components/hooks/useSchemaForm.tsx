@@ -88,6 +88,8 @@ export interface FormContextState extends ReducerState {
   /** setter for setting the formIsDirty property */
   setDirty: (dirty: boolean) => void;
   disabled: boolean;
+  /** names of hidden fields with stored values which will be cleared when the changes are submitted */
+  clearedFields?: string[];
   action: {
     error: Error | null;
     inProgress: boolean,
@@ -312,6 +314,15 @@ const useSchemaForm = (
 
   const hasErrors = Boolean(additionalValidationError || !state.validation.valid);
 
+  // mirrors the hidden field handling in preparePayload
+  const clearedFields = useMemo(() => {
+    if (variant !== FORM_VARIANT.EDIT || !initialValue) return [];
+    return Object.entries(state.model.properties)
+      .filter(([propName, prop]) => prop.hide && !prop.readOnly && prop.nullable
+        && initialValue[propName] !== undefined && initialValue[propName] !== null)
+      .map(([propName]) => propName);
+  }, [variant, initialValue, state.model.properties]);
+
   const update = useCallback((updates: Record<string, unknown>, opts?: { replace?: boolean }) => {
     dispatch({ type: ACTION_TYPE.UPDATE_FORM, payload: { updates, replace: opts?.replace } });
   }, []);
@@ -427,6 +438,7 @@ const useSchemaForm = (
     updateField,
     updateFieldEvent,
     model: state.model,
+    clearedFields,
     disabled: mutation.isPending && variant !== FORM_VARIANT.VIEW,
     action: {
       error: mutation.error,

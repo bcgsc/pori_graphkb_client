@@ -3640,12 +3640,156 @@ exports[`EditPositionalVariant snapshot 1`] = `
                   class="column"
                   id="break2"
                 >
+                  <div>
+                    Second Breakpoint
+                  </div>
+                  <label
+                    class="MuiFormControlLabel-labelPlacementEnd MuiFormControlLabel-root css-XXXX-MuiFormControlLabel-root"
+                  >
+                    <span
+                      class="MuiButtonBase-root MuiCheckbox-colorPrimary MuiCheckbox-root MuiCheckbox-sizeMedium PrivateSwitchBase-root css-XXXX-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
+                    >
+                      <input
+                        class="PrivateSwitchBase-input css-XXXX-MuiSwitchBase-root"
+                        data-indeterminate="false"
+                        type="checkbox"
+                      />
+                      <svg
+                        aria-hidden="true"
+                        class="MuiSvgIcon-fontSizeMedium MuiSvgIcon-root css-XXXX-MuiSvgIcon-root"
+                        data-testid="CheckBoxOutlineBlankIcon"
+                        focusable="false"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"
+                        />
+                      </svg>
+                    </span>
+                    <span
+                      class="MuiFormControlLabel-label MuiTypography-body1 MuiTypography-root css-XXXX-MuiTypography-root"
+                    >
+                      uncertain position
+                    </span>
+                  </label>
+                  <div
+                    class="MuiStack-root css-XXXX-MuiStack-root"
+                  >
+                    <label
+                      class="Mui-required MuiFormLabel-colorPrimary MuiFormLabel-root css-XXXX-MuiFormLabel-root"
+                    >
+                      position (ProteinPosition)
+                      <span
+                        aria-hidden="true"
+                        class="MuiFormLabel-asterisk css-XXXX-MuiFormLabel-asterisk"
+                      >
+                         
+                        *
+                      </span>
+                    </label>
+                    <div
+                      class="MuiStack-root css-XXXX-MuiStack-root"
+                    >
+                      <div
+                        class="column-layout-container"
+                      >
+                        <div
+                          class="column-layout"
+                        >
+                          <div
+                            class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
+                          >
+                            <label
+                              class="Mui-required MuiFormLabel-colorPrimary MuiFormLabel-filled MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-shrink MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                              data-shrink="true"
+                              for="_r_XXXX_"
+                              id="_r_XXXX_-label"
+                            >
+                              pos
+                              <span
+                                aria-hidden="true"
+                                class="MuiFormLabel-asterisk MuiInputLabel-asterisk css-XXXX-MuiFormLabel-asterisk"
+                              >
+                                 
+                                *
+                              </span>
+                            </label>
+                            <div
+                              class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
+                            >
+                              <textarea
+                                aria-describedby="_r_XXXX_-helper-text"
+                                aria-invalid="false"
+                                class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                                data-testid="pos"
+                                id="_r_XXXX_"
+                                name="pos"
+                                required=""
+                              >
+                                12
+                              </textarea>
+                              <textarea
+                                aria-hidden="true"
+                                class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                                readonly=""
+                                tabindex="-1"
+                              />
+                            </div>
+                            <p
+                              class="Mui-required MuiFormHelperText-filled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                              id="_r_XXXX_-helper-text"
+                            >
+                              The Amino Acid number (ex. 12)
+                            </p>
+                          </div>
+                          <div
+                            class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
+                          >
+                            <label
+                              class="MuiFormLabel-colorPrimary MuiFormLabel-filled MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-shrink MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                              data-shrink="true"
+                              for="_r_XXXX_"
+                              id="_r_XXXX_-label"
+                            >
+                              refAA
+                            </label>
+                            <div
+                              class="MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
+                            >
+                              <textarea
+                                aria-describedby="_r_XXXX_-helper-text"
+                                aria-invalid="false"
+                                class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                                data-testid="refAA"
+                                id="_r_XXXX_"
+                                name="refAA"
+                              >
+                                G
+                              </textarea>
+                              <textarea
+                                aria-hidden="true"
+                                class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
+                                readonly=""
+                                tabindex="-1"
+                              />
+                            </div>
+                            <p
+                              class="MuiFormHelperText-filled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                              id="_r_XXXX_-helper-text"
+                            >
+                              The reference Amino Acid (single letter notation) (ex. G)
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                   <button
                     class="MuiButton-colorPrimary MuiButton-root MuiButton-sizeSmall MuiButton-text MuiButton-textPrimary MuiButton-textSizeSmall MuiButtonBase-root css-XXXX-MuiButtonBase-root-MuiButton-root"
                     tabindex="0"
                     type="button"
                   >
-                    Add Breakpoint
+                    Remove Breakpoint
                   </button>
                 </div>
               </div>
@@ -14772,76 +14916,76 @@ exports[`ViewPositionalVariant snapshot 1`] = `
                 class="MuiBox-root breakpoints-form css-XXXX"
               >
                 <div
-                  class="MuiAutocomplete-hasPopupIcon MuiAutocomplete-root css-XXXX-MuiAutocomplete-root record-autocomplete"
-                >
-                  <div
-                    class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root"
-                  >
-                    <label
-                      class="Mui-required MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-shrink MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                      data-shrink="true"
-                      for="_r_XXXX_"
-                      id="_r_XXXX_-label"
-                    >
-                      reference
-                      <span
-                        aria-hidden="true"
-                        class="MuiFormLabel-asterisk MuiInputLabel-asterisk css-XXXX-MuiFormLabel-asterisk"
-                      >
-                         
-                        *
-                      </span>
-                    </label>
-                    <div
-                      class="MuiAutocomplete-inputRoot MuiInput-root MuiInputBase-adornedStart MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-                    >
-                      <div
-                        class="detail-chip"
-                      >
-                        <div
-                          class="MuiAutocomplete-tag MuiAutocomplete-tagSizeMedium MuiButtonBase-root MuiChip-clickable MuiChip-clickableColorPrimary MuiChip-colorPrimary MuiChip-outlined MuiChip-outlinedPrimary MuiChip-root MuiChip-sizeSmall css-XXXX-MuiButtonBase-root-MuiChip-root detail-chip__outlined detail-chip__root record-autocomplete__chip record-autocomplete__chip--multi"
-                          data-item-index="0"
-                          role="button"
-                          tabindex="-1"
-                        >
-                          <span
-                            class="MuiChip-label MuiChip-labelSmall css-XXXX-MuiChip-label"
-                          >
-                            PPP2R2A (#128:89338)
-                          </span>
-                        </div>
-                      </div>
-                      <input
-                        aria-autocomplete="list"
-                        aria-describedby="_r_XXXX_-helper-text"
-                        aria-expanded="false"
-                        aria-invalid="false"
-                        autocapitalize="none"
-                        autocomplete="off"
-                        class="MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInput-input MuiInputBase-input MuiInputBase-inputAdornedStart css-XXXX-MuiInputBase-input-MuiInput-input"
-                        id="_r_XXXX_"
-                        placeholder=""
-                        readonly=""
-                        required=""
-                        role="combobox"
-                        spellcheck="false"
-                        type="text"
-                        value=""
-                      />
-                    </div>
-                    <p
-                      class="Mui-required MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                      id="_r_XXXX_-helper-text"
-                    >
-                      Generally this is the gene which a mutation or variant is defined with respect to
-                    </p>
-                  </div>
-                </div>
-                <div
                   class="column"
                 >
                   <div>
-                    Breakpoint
+                    First Breakpoint
+                  </div>
+                  <div
+                    class="MuiAutocomplete-hasPopupIcon MuiAutocomplete-root css-XXXX-MuiAutocomplete-root record-autocomplete"
+                  >
+                    <div
+                      class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root"
+                    >
+                      <label
+                        class="Mui-required MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-shrink MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                        data-shrink="true"
+                        for="_r_XXXX_"
+                        id="_r_XXXX_-label"
+                      >
+                        reference
+                        <span
+                          aria-hidden="true"
+                          class="MuiFormLabel-asterisk MuiInputLabel-asterisk css-XXXX-MuiFormLabel-asterisk"
+                        >
+                           
+                          *
+                        </span>
+                      </label>
+                      <div
+                        class="MuiAutocomplete-inputRoot MuiInput-root MuiInputBase-adornedStart MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
+                      >
+                        <div
+                          class="detail-chip"
+                        >
+                          <div
+                            class="MuiAutocomplete-tag MuiAutocomplete-tagSizeMedium MuiButtonBase-root MuiChip-clickable MuiChip-clickableColorPrimary MuiChip-colorPrimary MuiChip-outlined MuiChip-outlinedPrimary MuiChip-root MuiChip-sizeSmall css-XXXX-MuiButtonBase-root-MuiChip-root detail-chip__outlined detail-chip__root record-autocomplete__chip record-autocomplete__chip--multi"
+                            data-item-index="0"
+                            role="button"
+                            tabindex="-1"
+                          >
+                            <span
+                              class="MuiChip-label MuiChip-labelSmall css-XXXX-MuiChip-label"
+                            >
+                              PPP2R2A (#128:89338)
+                            </span>
+                          </div>
+                        </div>
+                        <input
+                          aria-autocomplete="list"
+                          aria-describedby="_r_XXXX_-helper-text"
+                          aria-expanded="false"
+                          aria-invalid="false"
+                          autocapitalize="none"
+                          autocomplete="off"
+                          class="MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInput-input MuiInputBase-input MuiInputBase-inputAdornedStart css-XXXX-MuiInputBase-input-MuiInput-input"
+                          id="_r_XXXX_"
+                          placeholder=""
+                          readonly=""
+                          required=""
+                          role="combobox"
+                          spellcheck="false"
+                          type="text"
+                          value=""
+                        />
+                      </div>
+                      <p
+                        class="Mui-required MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                        id="_r_XXXX_-helper-text"
+                      >
+                        Generally this is the gene which a mutation or variant is defined with respect to
+                      </p>
+                    </div>
                   </div>
                   <div
                     class="MuiStack-root css-XXXX-MuiStack-root"
@@ -14938,6 +15082,186 @@ exports[`ViewPositionalVariant snapshot 1`] = `
                                 readonly=""
                               >
                                 D
+                              </textarea>
+                              <textarea
+                                aria-hidden="true"
+                                class="Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
+                                readonly=""
+                                tabindex="-1"
+                              />
+                            </div>
+                            <p
+                              class="MuiFormHelperText-filled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                              id="_r_XXXX_-helper-text"
+                            >
+                              The reference Amino Acid (single letter notation)
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="column"
+                  id="break2"
+                >
+                  <div>
+                    Second Breakpoint
+                  </div>
+                  <div
+                    class="MuiAutocomplete-hasPopupIcon MuiAutocomplete-root css-XXXX-MuiAutocomplete-root record-autocomplete"
+                  >
+                    <div
+                      class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root"
+                    >
+                      <label
+                        class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-shrink MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                        data-shrink="true"
+                        for="_r_XXXX_"
+                        id="_r_XXXX_-label"
+                      >
+                        reference
+                      </label>
+                      <div
+                        class="MuiAutocomplete-inputRoot MuiInput-root MuiInputBase-adornedStart MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
+                      >
+                        <div
+                          class="detail-chip"
+                        >
+                          <div
+                            class="MuiAutocomplete-tag MuiAutocomplete-tagSizeMedium MuiButtonBase-root MuiChip-clickable MuiChip-clickableColorPrimary MuiChip-colorPrimary MuiChip-outlined MuiChip-outlinedPrimary MuiChip-root MuiChip-sizeSmall css-XXXX-MuiButtonBase-root-MuiChip-root detail-chip__outlined detail-chip__root record-autocomplete__chip record-autocomplete__chip--multi"
+                            data-item-index="0"
+                            role="button"
+                            tabindex="-1"
+                          >
+                            <span
+                              class="MuiChip-label MuiChip-labelSmall css-XXXX-MuiChip-label"
+                            >
+                              KRAS (#128:89339)
+                            </span>
+                          </div>
+                        </div>
+                        <input
+                          aria-autocomplete="list"
+                          aria-describedby="_r_XXXX_-helper-text"
+                          aria-expanded="false"
+                          aria-invalid="false"
+                          autocapitalize="none"
+                          autocomplete="off"
+                          class="MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInput-input MuiInputBase-input MuiInputBase-inputAdornedStart css-XXXX-MuiInputBase-input-MuiInput-input"
+                          id="_r_XXXX_"
+                          placeholder=""
+                          readonly=""
+                          role="combobox"
+                          spellcheck="false"
+                          type="text"
+                          value=""
+                        />
+                      </div>
+                      <p
+                        class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                        id="_r_XXXX_-helper-text"
+                      >
+                        This is only used for variants involving more than one feature (ex. fusions)
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    class="MuiStack-root css-XXXX-MuiStack-root"
+                  >
+                    <label
+                      class="Mui-required MuiFormLabel-colorPrimary MuiFormLabel-root css-XXXX-MuiFormLabel-root"
+                    >
+                      position (ProteinPosition)
+                      <span
+                        aria-hidden="true"
+                        class="MuiFormLabel-asterisk css-XXXX-MuiFormLabel-asterisk"
+                      >
+                         
+                        *
+                      </span>
+                    </label>
+                    <div
+                      class="MuiStack-root css-XXXX-MuiStack-root"
+                    >
+                      <div
+                        class="column-layout-container"
+                      >
+                        <div
+                          class="column-layout"
+                        >
+                          <div
+                            class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
+                          >
+                            <label
+                              class="Mui-required MuiFormLabel-colorPrimary MuiFormLabel-filled MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-shrink MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                              data-shrink="true"
+                              for="_r_XXXX_"
+                              id="_r_XXXX_-label"
+                            >
+                              pos
+                              <span
+                                aria-hidden="true"
+                                class="MuiFormLabel-asterisk MuiInputLabel-asterisk css-XXXX-MuiFormLabel-asterisk"
+                              >
+                                 
+                                *
+                              </span>
+                            </label>
+                            <div
+                              class="Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
+                            >
+                              <textarea
+                                aria-describedby="_r_XXXX_-helper-text"
+                                aria-invalid="false"
+                                class="Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
+                                data-testid="pos"
+                                id="_r_XXXX_"
+                                name="pos"
+                                readonly=""
+                                required=""
+                              >
+                                12
+                              </textarea>
+                              <textarea
+                                aria-hidden="true"
+                                class="Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
+                                readonly=""
+                                tabindex="-1"
+                              />
+                            </div>
+                            <p
+                              class="Mui-required MuiFormHelperText-filled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                              id="_r_XXXX_-helper-text"
+                            >
+                              The Amino Acid number
+                            </p>
+                          </div>
+                          <div
+                            class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
+                          >
+                            <label
+                              class="MuiFormLabel-colorPrimary MuiFormLabel-filled MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-shrink MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                              data-shrink="true"
+                              for="_r_XXXX_"
+                              id="_r_XXXX_-label"
+                            >
+                              refAA
+                            </label>
+                            <div
+                              class="Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
+                            >
+                              <textarea
+                                aria-describedby="_r_XXXX_-helper-text"
+                                aria-invalid="false"
+                                class="Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
+                                data-testid="refAA"
+                                id="_r_XXXX_"
+                                name="refAA"
+                                readonly=""
+                              >
+                                G
                               </textarea>
                               <textarea
                                 aria-hidden="true"
@@ -15681,76 +16005,76 @@ exports[`ViewPositionalVariantOptionalFieldsExpanded snapshot 1`] = `
                 class="MuiBox-root breakpoints-form css-XXXX"
               >
                 <div
-                  class="MuiAutocomplete-hasPopupIcon MuiAutocomplete-root css-XXXX-MuiAutocomplete-root record-autocomplete"
-                >
-                  <div
-                    class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root"
-                  >
-                    <label
-                      class="Mui-required MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-shrink MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                      data-shrink="true"
-                      for="_r_XXXX_"
-                      id="_r_XXXX_-label"
-                    >
-                      reference
-                      <span
-                        aria-hidden="true"
-                        class="MuiFormLabel-asterisk MuiInputLabel-asterisk css-XXXX-MuiFormLabel-asterisk"
-                      >
-                         
-                        *
-                      </span>
-                    </label>
-                    <div
-                      class="MuiAutocomplete-inputRoot MuiInput-root MuiInputBase-adornedStart MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
-                    >
-                      <div
-                        class="detail-chip"
-                      >
-                        <div
-                          class="MuiAutocomplete-tag MuiAutocomplete-tagSizeMedium MuiButtonBase-root MuiChip-clickable MuiChip-clickableColorPrimary MuiChip-colorPrimary MuiChip-outlined MuiChip-outlinedPrimary MuiChip-root MuiChip-sizeSmall css-XXXX-MuiButtonBase-root-MuiChip-root detail-chip__outlined detail-chip__root record-autocomplete__chip record-autocomplete__chip--multi"
-                          data-item-index="0"
-                          role="button"
-                          tabindex="-1"
-                        >
-                          <span
-                            class="MuiChip-label MuiChip-labelSmall css-XXXX-MuiChip-label"
-                          >
-                            PPP2R2A (#128:89338)
-                          </span>
-                        </div>
-                      </div>
-                      <input
-                        aria-autocomplete="list"
-                        aria-describedby="_r_XXXX_-helper-text"
-                        aria-expanded="false"
-                        aria-invalid="false"
-                        autocapitalize="none"
-                        autocomplete="off"
-                        class="MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInput-input MuiInputBase-input MuiInputBase-inputAdornedStart css-XXXX-MuiInputBase-input-MuiInput-input"
-                        id="_r_XXXX_"
-                        placeholder=""
-                        readonly=""
-                        required=""
-                        role="combobox"
-                        spellcheck="false"
-                        type="text"
-                        value=""
-                      />
-                    </div>
-                    <p
-                      class="Mui-required MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
-                      id="_r_XXXX_-helper-text"
-                    >
-                      Generally this is the gene which a mutation or variant is defined with respect to
-                    </p>
-                  </div>
-                </div>
-                <div
                   class="column"
                 >
                   <div>
-                    Breakpoint
+                    First Breakpoint
+                  </div>
+                  <div
+                    class="MuiAutocomplete-hasPopupIcon MuiAutocomplete-root css-XXXX-MuiAutocomplete-root record-autocomplete"
+                  >
+                    <div
+                      class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root"
+                    >
+                      <label
+                        class="Mui-required MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-shrink MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                        data-shrink="true"
+                        for="_r_XXXX_"
+                        id="_r_XXXX_-label"
+                      >
+                        reference
+                        <span
+                          aria-hidden="true"
+                          class="MuiFormLabel-asterisk MuiInputLabel-asterisk css-XXXX-MuiFormLabel-asterisk"
+                        >
+                           
+                          *
+                        </span>
+                      </label>
+                      <div
+                        class="MuiAutocomplete-inputRoot MuiInput-root MuiInputBase-adornedStart MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
+                      >
+                        <div
+                          class="detail-chip"
+                        >
+                          <div
+                            class="MuiAutocomplete-tag MuiAutocomplete-tagSizeMedium MuiButtonBase-root MuiChip-clickable MuiChip-clickableColorPrimary MuiChip-colorPrimary MuiChip-outlined MuiChip-outlinedPrimary MuiChip-root MuiChip-sizeSmall css-XXXX-MuiButtonBase-root-MuiChip-root detail-chip__outlined detail-chip__root record-autocomplete__chip record-autocomplete__chip--multi"
+                            data-item-index="0"
+                            role="button"
+                            tabindex="-1"
+                          >
+                            <span
+                              class="MuiChip-label MuiChip-labelSmall css-XXXX-MuiChip-label"
+                            >
+                              PPP2R2A (#128:89338)
+                            </span>
+                          </div>
+                        </div>
+                        <input
+                          aria-autocomplete="list"
+                          aria-describedby="_r_XXXX_-helper-text"
+                          aria-expanded="false"
+                          aria-invalid="false"
+                          autocapitalize="none"
+                          autocomplete="off"
+                          class="MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInput-input MuiInputBase-input MuiInputBase-inputAdornedStart css-XXXX-MuiInputBase-input-MuiInput-input"
+                          id="_r_XXXX_"
+                          placeholder=""
+                          readonly=""
+                          required=""
+                          role="combobox"
+                          spellcheck="false"
+                          type="text"
+                          value=""
+                        />
+                      </div>
+                      <p
+                        class="Mui-required MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                        id="_r_XXXX_-helper-text"
+                      >
+                        Generally this is the gene which a mutation or variant is defined with respect to
+                      </p>
+                    </div>
                   </div>
                   <div
                     class="MuiStack-root css-XXXX-MuiStack-root"
@@ -15847,6 +16171,186 @@ exports[`ViewPositionalVariantOptionalFieldsExpanded snapshot 1`] = `
                                 readonly=""
                               >
                                 D
+                              </textarea>
+                              <textarea
+                                aria-hidden="true"
+                                class="Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
+                                readonly=""
+                                tabindex="-1"
+                              />
+                            </div>
+                            <p
+                              class="MuiFormHelperText-filled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                              id="_r_XXXX_-helper-text"
+                            >
+                              The reference Amino Acid (single letter notation)
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="column"
+                  id="break2"
+                >
+                  <div>
+                    Second Breakpoint
+                  </div>
+                  <div
+                    class="MuiAutocomplete-hasPopupIcon MuiAutocomplete-root css-XXXX-MuiAutocomplete-root record-autocomplete"
+                  >
+                    <div
+                      class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root"
+                    >
+                      <label
+                        class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-shrink MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                        data-shrink="true"
+                        for="_r_XXXX_"
+                        id="_r_XXXX_-label"
+                      >
+                        reference
+                      </label>
+                      <div
+                        class="MuiAutocomplete-inputRoot MuiInput-root MuiInputBase-adornedStart MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
+                      >
+                        <div
+                          class="detail-chip"
+                        >
+                          <div
+                            class="MuiAutocomplete-tag MuiAutocomplete-tagSizeMedium MuiButtonBase-root MuiChip-clickable MuiChip-clickableColorPrimary MuiChip-colorPrimary MuiChip-outlined MuiChip-outlinedPrimary MuiChip-root MuiChip-sizeSmall css-XXXX-MuiButtonBase-root-MuiChip-root detail-chip__outlined detail-chip__root record-autocomplete__chip record-autocomplete__chip--multi"
+                            data-item-index="0"
+                            role="button"
+                            tabindex="-1"
+                          >
+                            <span
+                              class="MuiChip-label MuiChip-labelSmall css-XXXX-MuiChip-label"
+                            >
+                              KRAS (#128:89339)
+                            </span>
+                          </div>
+                        </div>
+                        <input
+                          aria-autocomplete="list"
+                          aria-describedby="_r_XXXX_-helper-text"
+                          aria-expanded="false"
+                          aria-invalid="false"
+                          autocapitalize="none"
+                          autocomplete="off"
+                          class="MuiAutocomplete-input MuiAutocomplete-inputFocused MuiInput-input MuiInputBase-input MuiInputBase-inputAdornedStart css-XXXX-MuiInputBase-input-MuiInput-input"
+                          id="_r_XXXX_"
+                          placeholder=""
+                          readonly=""
+                          role="combobox"
+                          spellcheck="false"
+                          type="text"
+                          value=""
+                        />
+                      </div>
+                      <p
+                        class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                        id="_r_XXXX_-helper-text"
+                      >
+                        This is only used for variants involving more than one feature (ex. fusions)
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    class="MuiStack-root css-XXXX-MuiStack-root"
+                  >
+                    <label
+                      class="Mui-required MuiFormLabel-colorPrimary MuiFormLabel-root css-XXXX-MuiFormLabel-root"
+                    >
+                      position (ProteinPosition)
+                      <span
+                        aria-hidden="true"
+                        class="MuiFormLabel-asterisk css-XXXX-MuiFormLabel-asterisk"
+                      >
+                         
+                        *
+                      </span>
+                    </label>
+                    <div
+                      class="MuiStack-root css-XXXX-MuiStack-root"
+                    >
+                      <div
+                        class="column-layout-container"
+                      >
+                        <div
+                          class="column-layout"
+                        >
+                          <div
+                            class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
+                          >
+                            <label
+                              class="Mui-required MuiFormLabel-colorPrimary MuiFormLabel-filled MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-shrink MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                              data-shrink="true"
+                              for="_r_XXXX_"
+                              id="_r_XXXX_-label"
+                            >
+                              pos
+                              <span
+                                aria-hidden="true"
+                                class="MuiFormLabel-asterisk MuiInputLabel-asterisk css-XXXX-MuiFormLabel-asterisk"
+                              >
+                                 
+                                *
+                              </span>
+                            </label>
+                            <div
+                              class="Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
+                            >
+                              <textarea
+                                aria-describedby="_r_XXXX_-helper-text"
+                                aria-invalid="false"
+                                class="Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
+                                data-testid="pos"
+                                id="_r_XXXX_"
+                                name="pos"
+                                readonly=""
+                                required=""
+                              >
+                                12
+                              </textarea>
+                              <textarea
+                                aria-hidden="true"
+                                class="Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
+                                readonly=""
+                                tabindex="-1"
+                              />
+                            </div>
+                            <p
+                              class="Mui-required MuiFormHelperText-filled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                              id="_r_XXXX_-helper-text"
+                            >
+                              The Amino Acid number
+                            </p>
+                          </div>
+                          <div
+                            class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
+                          >
+                            <label
+                              class="MuiFormLabel-colorPrimary MuiFormLabel-filled MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-shrink MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                              data-shrink="true"
+                              for="_r_XXXX_"
+                              id="_r_XXXX_-label"
+                            >
+                              refAA
+                            </label>
+                            <div
+                              class="Mui-readOnly MuiInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-fullWidth MuiInputBase-multiline MuiInputBase-readOnly MuiInputBase-root css-XXXX-MuiInputBase-root-MuiInput-root"
+                            >
+                              <textarea
+                                aria-describedby="_r_XXXX_-helper-text"
+                                aria-invalid="false"
+                                class="Mui-readOnly MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline MuiInputBase-readOnly css-XXXX-MuiInputBase-input-MuiInput-input"
+                                data-testid="refAA"
+                                id="_r_XXXX_"
+                                name="refAA"
+                                readonly=""
+                              >
+                                G
                               </textarea>
                               <textarea
                                 aria-hidden="true"

@@ -7900,8 +7900,8 @@ exports[`NewSourceAsAdmin snapshot 1`] = `
               class="MuiFormControl-fullWidth MuiFormControl-root MuiTextField-root css-XXXX-MuiFormControl-root-MuiTextField-root text-field"
             >
               <label
-                class="MuiFormLabel-colorPrimary MuiFormLabel-filled MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-shrink MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
-                data-shrink="true"
+                class="MuiFormLabel-colorPrimary MuiFormLabel-root MuiInputLabel-animated MuiInputLabel-formControl MuiInputLabel-root MuiInputLabel-standard css-XXXX-MuiFormLabel-root-MuiInputLabel-root"
+                data-shrink="false"
                 for="_r_XXXX_"
                 id="_r_XXXX_-label"
               >
@@ -7917,9 +7917,7 @@ exports[`NewSourceAsAdmin snapshot 1`] = `
                   data-testid="sort"
                   id="_r_XXXX_"
                   name="sort"
-                >
-                  99999
-                </textarea>
+                />
                 <textarea
                   aria-hidden="true"
                   class="MuiInput-input MuiInputBase-input MuiInputBase-inputMultiline css-XXXX-MuiInputBase-input-MuiInput-input"
@@ -7928,7 +7926,7 @@ exports[`NewSourceAsAdmin snapshot 1`] = `
                 />
               </div>
               <p
-                class="MuiFormHelperText-filled MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
+                class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
                 id="_r_XXXX_-helper-text"
               >
                 Used in ordering the sources for auto-complete on the front end. Lower numbers indicate the source should be higher in the sorting

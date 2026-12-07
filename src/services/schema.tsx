@@ -176,6 +176,7 @@ const validateValue = (propModel: SchemaPropertyDefinition, value: unknown): Val
     if (propModel.mandatory
       && propModel.default === undefined
       && !propModel.generateDefault
+      && !propModel.hide
     ) {
       return { message: 'Required Value', valid: false };
     }
@@ -482,6 +483,7 @@ function prepareModels() {
     ['@class', 'groupRestrictions'].forEach((propName) => {
       if (preparedModel.properties[propName]) {
         preparedModel.properties[propName].hide = true;
+        preparedModel.properties[propName].readOnly = true;
       }
     });
 
@@ -523,6 +525,7 @@ function prepareModels() {
   prepared.StatementReview.properties.comment.componentProps = {
     multiline: true,
   };
+  prepared.StatementReview.properties.createdAt.readOnly = true;
   prepared.PositionalVariant.properties.reference1.label = 'reference';
   prepared.PositionalVariant.properties.reference2.label = 'reference';
   // special case (KBDEV-790) to improve user inputs
@@ -551,6 +554,7 @@ function prepareModels() {
   };
   prepared.PositionalVariant.properties.break1Start.description = '';
   prepared.PositionalVariant.properties.break2Start.description = '';
+  prepared.PositionalVariant.properties.break2Start.generateDefault = (record?: Record<string, unknown>) => ({ '@class': record?.break1Start?.['@class'] ?? 'GenomicPosition' });
   prepared.PositionalVariant.properties.break1End.description = 'end of the breakpoint range';
   prepared.PositionalVariant.properties.break2End.description = 'end of the breakpoint range';
 

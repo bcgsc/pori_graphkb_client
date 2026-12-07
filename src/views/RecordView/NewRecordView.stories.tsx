@@ -217,6 +217,18 @@ NewPositionalVariantSubstitution.test('changing coordinate type affects position
   await expect(canvas.findByLabelText(/offset/i)).resolves.toBeInTheDocument();
 });
 
+NewPositionalVariantSubstitution.test('changing coordinate type to ProteinPosition hides refSeq and truncation', async ({ canvas, userEvent, step }) => {
+  await hasFinishedLoading({ canvas, step });
+  await expect(canvas.findByLabelText(/^refSeq/i)).resolves.toBeInTheDocument();
+  await expect(canvas.findByLabelText(/^truncation/i)).resolves.toBeInTheDocument();
+  await selectOption(canvas, userEvent, /coordinate system/i, /^ProteinPosition/i);
+  await expect(canvas.findByText('position (ProteinPosition)')).resolves.toBeInTheDocument();
+  await expect(canvas.findByLabelText(/^refAA/i)).resolves.toBeInTheDocument();
+  await waitFor(() => expect(canvas.queryByLabelText(/^refSeq/i)).not.toBeInTheDocument());
+  await expect(canvas.queryByLabelText(/^truncation/i)).not.toBeInTheDocument();
+  await expect(canvas.getByLabelText(/^untemplatedSeq(?!size)/i)).toBeInTheDocument();
+});
+
 export const NewPositionalVariantOther = NewPositionalVariant.extend({
   play: async (context) => {
     const { canvas, userEvent, step } = context;

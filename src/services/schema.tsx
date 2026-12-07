@@ -567,6 +567,12 @@ function prepareModels() {
     draftProps.break2End.hide = isSubstitution;
     draftProps.refSeq.mandatory = isSubstitution;
     draftProps.untemplatedSeq.mandatory = isSubstitution;
+
+    if ((form.content as any)?.break1Start?.['@class'] === 'ProteinPosition') {
+      ['refSeq', 'truncation'].forEach((propName) => {
+        draftProps[propName].hide = true;
+      });
+    }
     draftProps.reference2.mandatory = variantTypeName === 'fusion';
     draftProps.reference2.hide = variantTypeName !== 'fusion';
   };

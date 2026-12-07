@@ -53,10 +53,6 @@ const typeToAllowedCoordinates = {
   'missense mutation': ['ProteinPosition'],
   'nonsense mutation': ['ProteinPosition'],
   substitution: ['CdsPosition', 'GenomicPosition', 'ProteinPosition'],
-  acetylation: ['ProteinPosition'],
-  methylation: ['ProteinPosition'],
-  phosphorylation: ['ProteinPosition'],
-  ubiquitination: ['ProteinPosition'],
 };
 
 interface PrepopulateVariantButtonProps {
@@ -167,7 +163,7 @@ function useVariantSchemaForm(valueProp: GeneralRecordType | undefined, options:
 
     if (variantTypeName) {
       if (!allowedTypes.includes(variantTypeName)) {
-        return { type: `Type ${variantTypeName} is invalid. Only the following types are allowed to be created/modified in the interface: ${allowedTypes.join(', ')}.` };
+        return { type: `Type ${variantTypeName} is invalid or unsupported. Only the following types are allowed to be created/modified in the interface: ${allowedTypes.join(', ')}.` };
       } if (!typeToAllowedCoordinates[variantTypeName].includes(coordinateTypeClass)) {
         return {
           coordinateType: `Coordinate System ${coordinateTypeClass} is not compatible with the selected type ${variantTypeName}. Only the following coordinate systems are allowed for this type: ${typeToAllowedCoordinates[variantTypeName].join(', ')}.`,

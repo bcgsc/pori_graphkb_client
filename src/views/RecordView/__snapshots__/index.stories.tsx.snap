@@ -3288,7 +3288,7 @@ exports[`EditPositionalVariant snapshot 1`] = `
                     class="Mui-error Mui-required MuiFormHelperText-root MuiFormHelperText-sizeMedium css-XXXX-MuiFormHelperText-root"
                     id="_r_XXXX_-helper-text"
                   >
-                    Type missense is invalid. Only the following types are allowed to be created/modified in the interface: acetylation, deletion, duplication, frameshift, fusion, indel, insertion, inversion, methylation, missense mutation, nonsense mutation, phosphorylation, substitution, ubiquitination.
+                    Type missense is invalid or unsupported. Only the following types are allowed to be created/modified in the interface: deletion, duplication, frameshift, fusion, indel, insertion, inversion, missense mutation, nonsense mutation, substitution.
                   </p>
                 </div>
               </div>

@@ -246,7 +246,6 @@ NewPositionalVariantOther.test('submitting the filled out form shows the created
     },
     type: '#111:333',
     reference1: '#21:1',
-    displayName: null,
     break2Start: {
       '@class': 'GenomicPosition',
       pos: '15',

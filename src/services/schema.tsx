@@ -562,13 +562,9 @@ function prepareModels() {
     if (form.variant === FORM_VARIANT.VIEW) return;
     const variantTypeName = (form.content as any)?.type?.displayName;
     const isSubstitution = ['substitution', 'missense mutation', 'nonsense mutation'].includes(variantTypeName);
-    draftProps.break2Start.mandatory = !isSubstitution;
-
-    if (isSubstitution) {
-      draftProps.reference2.hide = true;
-      draftProps.break2Start.hide = true;
-      draftProps.break2End.hide = true;
-    }
+    draftProps.break2Start.mandatory = ['fusion', 'inversion', 'insertion'].includes(variantTypeName);
+    draftProps.break2Start.hide = isSubstitution;
+    draftProps.break2End.hide = isSubstitution;
     draftProps.refSeq.mandatory = isSubstitution;
     draftProps.untemplatedSeq.mandatory = isSubstitution;
     draftProps.reference2.mandatory = variantTypeName === 'fusion';

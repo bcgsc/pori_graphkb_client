@@ -30,7 +30,7 @@ const GettingStarted = () => {
 
   return (
     <div className="about-page__content getting-started">
-      <TableOfContents baseRoute="about/getting-started" sections={sections} />
+      <TableOfContents sections={sections} />
       <Card className="getting-started__card" elevation={3} id="welcome">
         <CardContent>
           <Typography variant="h2">Welcome to GraphKB</Typography>

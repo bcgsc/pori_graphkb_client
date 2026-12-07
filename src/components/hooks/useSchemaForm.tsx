@@ -2,6 +2,7 @@
  * Basic formContent and error management states
  */
 import { produce, setAutoFreeze } from 'immer';
+import { cloneDeep, intersection, set } from 'lodash';
 import { useSnackbar } from 'notistack';
 import React, {
   useCallback,
@@ -13,13 +14,51 @@ import React, {
 import { useMutation, useQueryClient } from 'react-query';
 
 import api from '@/services/api';
-import schema, { SchemaClassDefinition } from '@/services/schema';
+import schema, { SchemaClassDefinition, SchemaPropertyDefinition } from '@/services/schema';
 
 import { useAuth } from '../Auth';
 import { GeneralRecordType } from '../types';
-import { cleanPayload, FORM_VARIANT } from '../util';
+import { FORM_VARIANT } from '../util';
 
 setAutoFreeze(false);
+
+/**
+ * Build the api request body from the form content
+ * - linked records are replaced by their record IDs
+ * - fields the user can't set/see are omitted
+ * - when an original record is given, its stored values for user settable fields which are now hidden are cleared
+ */
+const preparePayload = (
+  content,
+  properties: SchemaClassDefinition['properties'] = {},
+  original?: GeneralRecordType,
+) => {
+  if (typeof content !== 'object' || content === null) {
+    return content;
+  }
+  const payload = {};
+  Object.entries(content).forEach(([key, value]) => {
+    const prop = properties[key];
+
+    if (value === undefined || /^(in|out)_\w+$/.exec(key) || prop?.readOnly) {
+      return;
+    }
+    if (prop?.hide) {
+      // if property is not nullable, can't clear until KBDEV-1646 is resolved
+      if (original && original[key] !== undefined && prop?.nullable) {
+        payload[key] = null;
+      }
+      return;
+    }
+    if (Array.isArray(value)) {
+      payload[key] = value.map((item) => item?.['@rid'] || preparePayload(item));
+    } else {
+      payload[key] = value?.['@rid'] || value;
+    }
+  });
+
+  return payload;
+};
 
 interface PartialSchemaClassDefinition extends Omit<Partial<SchemaClassDefinition>, 'name' | 'properties'> {
   name: string;
@@ -49,6 +88,8 @@ export interface FormContextState extends ReducerState {
   /** setter for setting the formIsDirty property */
   setDirty: (dirty: boolean) => void;
   disabled: boolean;
+  /** names of hidden fields with stored values which will be cleared when the changes are submitted */
+  clearedFields?: string[];
   action: {
     error: Error | null;
     inProgress: boolean,
@@ -95,48 +136,35 @@ type PayloadMap = {
 
 type Action<T extends ACTION_TYPE> = T extends keyof PayloadMap ? { type: T; payload: PayloadMap[T] } : { type: T };
 
+function getDefaultValue(prop: SchemaPropertyDefinition, content: GeneralRecordType) {
+  if (prop.default !== undefined) {
+    return cloneDeep(prop.default);
+  } if (prop.generateDefault) {
+    return prop.generateDefault(content);
+  } if (prop.linkedClass && prop.type === 'embedded') {
+    return { '@class': prop.linkedClass };
+  }
+  return undefined;
+}
+
 // eslint-disable-next-line consistent-return
 export function reducer<T extends ACTION_TYPE>(draft: ReducerState, action: Action<T>): ReducerState | void {
-  const propsToValidate: string[] = [];
+  if (action.type === ACTION_TYPE.SET_FORM_DIRTY) {
+    draft.isDirty = true;
+    return;
+  }
 
   if (action.type === ACTION_TYPE.RESET_FORM) {
     const payload = action.payload as PayloadMap[ACTION_TYPE.RESET_FORM];
 
     draft.model = { ...payload.model };
-    draft.content = payload.initialValue ?? {};
+    draft.content = cloneDeep(payload.initialValue ?? {});
     draft.variant = payload.variant;
     draft.isDirty = payload.variant === FORM_VARIANT.EDIT;
     draft.validation = { valid: true, properties: {} };
-
-    if (payload.variant === FORM_VARIANT.VIEW) {
-      return;
-    }
-
-    Object.values(payload.model.properties).forEach((prop) => {
-      propsToValidate.push(prop.name);
-      let value = draft.content?.[prop.name];
-
-      if ((value === undefined || (value === null && !prop.nullable)) && payload.variant === FORM_VARIANT.NEW && !prop.readOnly && !prop.generated) {
-        if (prop.default !== undefined) {
-          value = prop.default;
-        } else if (prop.generateDefault) {
-          value = prop.generateDefault(draft.content);
-        } else if (!prop.nullable && prop.type === 'embedded' && prop.linkedClass) {
-          value = { '@class': prop.linkedClass };
-        }
-      } else if (value && prop.type === 'embedded' && prop.linkedClass) {
-        filterEmbeddedValue(prop, value);
-      }
-
-      draft.content[prop.name] = value;
-    });
-  }
-  if (action.type === ACTION_TYPE.SET_FORM_DIRTY || action.type === ACTION_TYPE.UPDATE_FORM) {
-    draft.isDirty = true;
-  }
-
-  if (action.type === ACTION_TYPE.UPDATE_FORM) {
+  } else if (action.type === ACTION_TYPE.UPDATE_FORM) {
     const { model } = draft;
+    draft.isDirty = true;
     const { updates, replace } = action.payload as PayloadMap[ACTION_TYPE.UPDATE_FORM];
 
     if (replace) {
@@ -146,36 +174,11 @@ export function reducer<T extends ACTION_TYPE>(draft: ReducerState, action: Acti
       const [propName, subPropName] = propPath.split('.');
       const propModel = model.properties[propName];
 
-      if (propModel) {
-        propsToValidate.push(propName);
-      }
-
-      if (subPropName) {
-        // embedded
-        draft.content[propName] ??= { '@class': propModel?.linkedClass };
+      if (propModel && subPropName) {
+        draft.content[propName] ??= getDefaultValue(propModel, draft.content);
         draft.content[propName][subPropName] = propValue;
       } else {
-        draft.content[propName] = propValue;
-      }
-    });
-
-    propsToValidate.forEach((propName) => {
-      // re-build the display name template for the statement
-      // TODO: add flag to property to auto regenerating defaults
-      if (
-        ['subject', 'conditions', 'relevance'].includes(propName)
-        && model.properties.displayNameTemplate
-        && model.properties.displayNameTemplate.generateDefault
-        && draft.content.displayNameTemplate
-      ) {
-        const { displayNameTemplate: _, ...rest } = draft.content;
-        draft.content.displayNameTemplate = model.properties.displayNameTemplate.generateDefault(rest) as string;
-      }
-
-      const propModel = model.properties[propName];
-
-      if (propModel?.type === 'embedded' && propModel.linkedClass) {
-        filterEmbeddedValue(propModel, draft.content[propName]);
+        set(draft.content, propPath, propValue);
       }
     });
   }
@@ -185,18 +188,51 @@ export function reducer<T extends ACTION_TYPE>(draft: ReducerState, action: Acti
     draft.model.conditional?.(draftProps, draft);
   });
 
-  Object.entries(draft.model.properties).forEach(([propName, propModel]) => {
-    const result = schema.validateValue(propModel, draft.content[propName]);
-    draft.validation.properties ??= {};
-    draft.validation.properties[propName] ??= { valid: true };
-    const prev = draft.validation.properties[propName];
-    prev.valid = result.valid;
-    prev.message = result.message;
-    prev.items = result.items;
-    prev.properties = result.properties;
-  });
+  if ([FORM_VARIANT.NEW, FORM_VARIANT.EDIT].includes(draft.variant)) {
+    // apply defaults
+    const { model } = draft;
+    Object.entries(model.properties).forEach(([propName, prop]) => {
+      if (prop.readOnly) return;
+      if (model.name === 'Statement' && prop.name === 'displayNameTemplate') {
+        if (!draft.content[prop.name]) {
+          draft.content[prop.name as string] = getDefaultValue(prop, draft.content);
+        } else if (action.type === ACTION_TYPE.UPDATE_FORM) {
+          const { updates } = action.payload as PayloadMap[ACTION_TYPE.UPDATE_FORM];
+          const updatedFields = Object.keys(updates).map((key) => key.split('.')[0]);
 
-  draft.validation.valid = Object.values(draft.validation.properties ?? {}).every((r) => r?.valid !== false);
+          if (intersection(updatedFields, ['subject', 'conditions', 'relevance']).length > 0) {
+            // overwrite
+            draft.content[prop.name as string] = getDefaultValue(prop, draft.content);
+          }
+        }
+      } else if (prop.hide) {
+        draft.content[propName] = null;
+      } else if (prop.mandatory) {
+        draft.content[propName] ??= getDefaultValue(prop, draft.content);
+      }
+
+      if (prop.type === 'embedded' && prop.linkedClass) {
+        filterEmbeddedValue(prop, draft.content[propName]);
+      }
+    });
+  }
+
+  if (FORM_VARIANT.VIEW === draft.variant) {
+    draft.validation = { valid: true, properties: {} };
+  } else {
+    Object.entries(draft.model.properties).forEach(([propName, propModel]) => {
+      draft.validation.properties ??= {};
+      draft.validation.properties[propName] ??= { valid: true };
+      const prev = draft.validation.properties[propName];
+      const result = schema.validateValue(propModel, draft.content[propName]);
+      prev.valid = result.valid;
+      prev.message = result.message;
+      prev.items = result.items;
+      prev.properties = result.properties;
+    });
+
+    draft.validation.valid = Object.values(draft.validation.properties ?? {}).every((r) => r?.valid !== false);
+  }
 }
 
 /**
@@ -236,8 +272,8 @@ export function shouldHideField(
   const isEmpty = value === '' || value === null || value === undefined;
 
   return prop.hide ?? (
-    (variant === FORM_VARIANT.NEW && prop.generated)
-    || (variant === FORM_VARIANT.EDIT && prop.generated && isEmpty)
+    (variant === FORM_VARIANT.NEW && prop.readOnly)
+    || (variant === FORM_VARIANT.EDIT && prop.readOnly && isEmpty)
     || (variant === FORM_VARIANT.VIEW && isEmpty)
   );
 }
@@ -271,9 +307,21 @@ const useSchemaForm = (
     dispatch({ type: ACTION_TYPE.RESET_FORM, payload: { model: initialModel, initialValue, variant } });
   }, [variant, initialValue, initialModel]);
 
-  const additionalValidationError = useMemo(() => additionalValidationFn?.(state.content) ?? '', [state.content, additionalValidationFn]);
+  const additionalValidationError = useMemo(() => {
+    if (!additionalValidationFn || state.variant === FORM_VARIANT.VIEW) return '';
+    return additionalValidationFn(state.content);
+  }, [state.content, additionalValidationFn, state.variant]);
 
   const hasErrors = Boolean(additionalValidationError || !state.validation.valid);
+
+  // mirrors the hidden field handling in preparePayload
+  const clearedFields = useMemo(() => {
+    if (variant !== FORM_VARIANT.EDIT || !initialValue) return [];
+    return Object.entries(state.model.properties)
+      .filter(([propName, prop]) => prop.hide && !prop.readOnly && prop.nullable
+        && initialValue[propName] !== undefined && initialValue[propName] !== null)
+      .map(([propName]) => propName);
+  }, [variant, initialValue, state.model.properties]);
 
   const update = useCallback((updates: Record<string, unknown>, opts?: { replace?: boolean }) => {
     dispatch({ type: ACTION_TYPE.UPDATE_FORM, payload: { updates, replace: opts?.replace } });
@@ -299,38 +347,34 @@ const useSchemaForm = (
 
   const mutation = useMutation({
     mutationFn: async ({ actionType }: { actionType: 'create' | 'update' | 'delete' }) => {
-      const routeName = state.model.routeName;
+      const { routeName } = state.model;
+      const rid = state.content['@rid']?.replace(/^#/, '');
 
       if (!routeName) {
         throw new Error(`actions are not supported for model of type ${state.model.name} due to missing routeName.`);
       }
-      const payload = cleanPayload(state.content);
+
+      if (actionType === 'delete') {
+        return api.delete(`${routeName}/${rid}`);
+      }
+      const payload = preparePayload(state.content, state.model.properties, actionType === 'update' ? initialValue : undefined);
       payload['@class'] ??= state.model.name;
 
-      if (payload.displayName) {
-        delete payload.displayName;
-      }
-
-      if (state.model.name === 'Statement' && actionType === 'create') {
-        payload.reviewStatus ??= 'initial';
-
-        if (!payload.reviews) {
-          payload.reviews = [{
-            status: 'initial',
-            comment: '',
-            createdBy: auth.user?.['@rid'],
-          }];
-        }
-      }
-
-      const rid = payload['@rid']?.replace(/^#/, '');
-
       if (actionType === 'create') {
+        if (state.model.name === 'Statement') {
+          payload.reviewStatus ??= 'initial';
+
+          if (!payload.reviews) {
+            payload.reviews = [{
+              status: 'initial',
+              comment: '',
+              createdBy: auth.user?.['@rid'],
+            }];
+          }
+        }
         return api.post(routeName, payload);
-      } if (actionType === 'update') {
-        return api.patch(`${routeName}/${rid}`, payload);
       }
-      return api.delete(`${routeName}/${rid}`);
+      return api.patch(`${routeName}/${rid}`, payload);
     },
     onSuccess: (result, { actionType }) => {
       const { routeName } = state.model;
@@ -394,6 +438,7 @@ const useSchemaForm = (
     updateField,
     updateFieldEvent,
     model: state.model,
+    clearedFields,
     disabled: mutation.isPending && variant !== FORM_VARIANT.VIEW,
     action: {
       error: mutation.error,

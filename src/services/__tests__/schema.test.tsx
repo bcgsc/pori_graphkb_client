@@ -172,6 +172,23 @@ test.each(
       {
         type: 'string' as const,
         mandatory: true,
+        nullable: true,
+      },
+      null,
+      { valid: false, message: 'Required Value' },
+    ],
+    [
+      {
+        type: 'string' as const,
+        nullable: false,
+      },
+      null,
+      { valid: true },
+    ],
+    [
+      {
+        type: 'string' as const,
+        mandatory: true,
       },
       '',
       { valid: false, message: 'Required Value' },
@@ -189,7 +206,7 @@ test.each(
       {
         type: 'string' as const,
         mandatory: true,
-        generated: true,
+        readOnly: true,
       },
       undefined,
       { valid: true },
@@ -248,17 +265,6 @@ test.each(
       {
         valid: false,
         properties: { pos: { message: 'Required Value', valid: false }, '@class': { valid: true } },
-      },
-    ],
-    [
-      {
-        type: 'embedded' as const,
-        linkedClass: 'Position',
-      },
-      null,
-      {
-        valid: false,
-        message: 'Cannot be empty/null',
       },
     ],
     [

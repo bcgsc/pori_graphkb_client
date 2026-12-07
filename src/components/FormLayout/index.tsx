@@ -108,7 +108,7 @@ export const sortAndGroupFields = (
     const required = Boolean(
       prop.mandatory
       && prop.default === undefined
-      && !prop.generated,
+      && !prop.readOnly,
     );
     fieldsMap[prop.name] = {
       fields: [prop.name],

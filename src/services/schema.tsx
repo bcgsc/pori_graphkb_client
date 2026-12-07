@@ -170,18 +170,15 @@ function combineMessages(a: string | undefined, b: string | undefined): string |
  */
 const validateValue = (propModel: SchemaPropertyDefinition, value: unknown): ValidationResult => {
   let result: ValidationResult = { valid: true };
+  if (propModel.readOnly) return result;
 
-  if (value === undefined || value === '' || (typeof value === 'object' && value && Object.keys(value).length === 0)) {
+  if (value === undefined || value === '' || (typeof value === 'object' && value && Object.keys(value).length === 0) || value === null) {
     if (propModel.mandatory
-      && !propModel.generated
       && propModel.default === undefined
       && !propModel.generateDefault
+      && !propModel.hide
     ) {
       return { message: 'Required Value', valid: false };
-    }
-  } else if (value === null) {
-    if (!propModel.nullable) {
-      return { message: 'Cannot be empty/null', valid: false };
     }
   } else { // validate the new value using the schema model property
     if (propModel.type?.endsWith('set') || propModel.type?.endsWith('list')) {
@@ -472,12 +469,21 @@ function prepareModels() {
       ...model,
       // schemaDefn.getProperties differs from model.properties in that it includes
       // all inherited properties
-      properties: Object.fromEntries(Object.entries(schemaDefn.getProperties(model.name)).map(([name, prop]) => [name, { ...prop }])) as SchemaClassDefinition['properties'],
+      properties: {} as SchemaClassDefinition['properties'],
     } as SchemaClassDefinition;
+
+    Object.entries(schemaDefn.getProperties(model.name)).forEach(([name, prop]) => {
+      preparedModel.properties[name] = { ...prop };
+      // disallow nullable if property is mandatory
+      preparedModel.properties[name].nullable &&= !prop.mandatory;
+      // force readOnly for generated properties
+      preparedModel.properties[name].readOnly ||= prop.generated;
+    });
 
     ['@class', 'groupRestrictions'].forEach((propName) => {
       if (preparedModel.properties[propName]) {
         preparedModel.properties[propName].hide = true;
+        preparedModel.properties[propName].readOnly = true;
       }
     });
 
@@ -519,6 +525,7 @@ function prepareModels() {
   prepared.StatementReview.properties.comment.componentProps = {
     multiline: true,
   };
+  prepared.StatementReview.properties.createdAt.readOnly = true;
   prepared.PositionalVariant.properties.reference1.label = 'reference';
   prepared.PositionalVariant.properties.reference2.label = 'reference';
   // special case (KBDEV-790) to improve user inputs
@@ -547,6 +554,7 @@ function prepareModels() {
   };
   prepared.PositionalVariant.properties.break1Start.description = '';
   prepared.PositionalVariant.properties.break2Start.description = '';
+  prepared.PositionalVariant.properties.break2Start.generateDefault = (record?: Record<string, unknown>) => ({ '@class': record?.break1Start?.['@class'] ?? 'GenomicPosition' });
   prepared.PositionalVariant.properties.break1End.description = 'end of the breakpoint range';
   prepared.PositionalVariant.properties.break2End.description = 'end of the breakpoint range';
 
@@ -554,15 +562,17 @@ function prepareModels() {
     if (form.variant === FORM_VARIANT.VIEW) return;
     const variantTypeName = (form.content as any)?.type?.displayName;
     const isSubstitution = ['substitution', 'missense mutation', 'nonsense mutation'].includes(variantTypeName);
-    draftProps.break2Start.mandatory = !isSubstitution;
-
-    if (isSubstitution) {
-      draftProps.reference2.hide = true;
-      draftProps.break2Start.hide = true;
-      draftProps.break2End.hide = true;
-    }
+    draftProps.break2Start.mandatory = ['fusion', 'inversion', 'insertion'].includes(variantTypeName);
+    draftProps.break2Start.hide = isSubstitution;
+    draftProps.break2End.hide = isSubstitution;
     draftProps.refSeq.mandatory = isSubstitution;
     draftProps.untemplatedSeq.mandatory = isSubstitution;
+
+    if ((form.content as any)?.break1Start?.['@class'] === 'ProteinPosition') {
+      ['refSeq', 'truncation'].forEach((propName) => {
+        draftProps[propName].hide = true;
+      });
+    }
     draftProps.reference2.mandatory = variantTypeName === 'fusion';
     draftProps.reference2.hide = variantTypeName !== 'fusion';
   };

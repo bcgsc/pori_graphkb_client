@@ -94,15 +94,20 @@ const linkedRecord = (linkable: GeneralRecordType[], ridOrRids: unknown) => {
 
 /**
  * Mocks creating a record and then fetching it (ex. after the redirect to its view).
- * The fetched record is built from what was posted, with links resolved to the mock records.
+ * The fetched record is built from what was posted (plus the given api generated fields), with links resolved to the mock records.
  */
-function mockCreate(route: `/api/${string}`, rid: string, linkableRecords: GeneralRecordType[], onRequestSpy?: ReturnType<typeof fn>) {
+function mockCreate(
+  route: `/api/${string}`,
+  generated: { '@class': string; '@rid': string },
+  linkableRecords: GeneralRecordType[],
+  onRequestSpy?: ReturnType<typeof fn>,
+) {
   let created: Record<string, unknown> | undefined;
   const linkable = [...linkableRecords, DEFAULT_USER_RECORD];
 
   return [
     http.gkb.post(route, (body) => {
-      created = { ...body, '@rid': rid };
+      created = { ...body, ...generated };
       return { result: created };
     }, onRequestSpy),
     http.gkb.get(`${route}/:rid`, () => {
@@ -148,7 +153,7 @@ export const NewPositionalVariant = meta.story({
   beforeEach({ msw, args }) {
     msw.use(
       variantQuery,
-      ...mockCreate('/api/positionalvariants', '#50:1', [...VOCABULARY, ...FEATURES], args.onRequestSpy),
+      ...mockCreate('/api/positionalvariants', { '@class': 'PositionalVariant', '@rid': '#50:1' }, [...VOCABULARY, ...FEATURES], args.onRequestSpy),
     );
   },
 });
@@ -212,22 +217,33 @@ NewPositionalVariantSubstitution.test('changing coordinate type affects position
   await expect(canvas.findByLabelText(/offset/i)).resolves.toBeInTheDocument();
 });
 
+NewPositionalVariantSubstitution.test('changing coordinate type to ProteinPosition hides refSeq and truncation', async ({ canvas, userEvent, step }) => {
+  await hasFinishedLoading({ canvas, step });
+  await expect(canvas.findByLabelText(/^refSeq/i)).resolves.toBeInTheDocument();
+  await expect(canvas.findByLabelText(/^truncation/i)).resolves.toBeInTheDocument();
+  await selectOption(canvas, userEvent, /coordinate system/i, /^ProteinPosition/i);
+  await expect(canvas.findByText('position (ProteinPosition)')).resolves.toBeInTheDocument();
+  await expect(canvas.findByLabelText(/^refAA/i)).resolves.toBeInTheDocument();
+  await waitFor(() => expect(canvas.queryByLabelText(/^refSeq/i)).not.toBeInTheDocument());
+  await expect(canvas.queryByLabelText(/^truncation/i)).not.toBeInTheDocument();
+  await expect(canvas.getByLabelText(/^untemplatedSeq(?!size)/i)).toBeInTheDocument();
+});
+
 export const NewPositionalVariantOther = NewPositionalVariant.extend({
   play: async (context) => {
     const { canvas, userEvent, step } = context;
     await hasFinishedLoading({ canvas, step });
     await selectOption(canvas, userEvent, /^type/i, /^deletion/i);
     await expect(canvas.findByText('First Breakpoint')).resolves.toBeInTheDocument();
-    await expect(canvas.findByText('Second Breakpoint')).resolves.toBeInTheDocument();
+    await expect(canvas.queryByText('Second Breakpoint')).not.toBeInTheDocument();
 
     const [reference1] = await canvas.findAllByLabelText(/^reference/i);
     await selectRecord(context, reference1, 'K', 'KRAS (#21:1)');
 
     // in order: break1Start, break2Start
-    await waitFor(() => expect(getPositions(canvas)).toHaveLength(2));
+    await waitFor(() => expect(getPositions(canvas)).toHaveLength(1));
     const positions = getPositions(canvas);
     await enterText(context, positions[0], '10');
-    await enterText(context, positions[1], '15');
 
     const submitBtn = canvas.getByText('SUBMIT');
     await waitFor(() => expect(submitBtn).toBeEnabled());
@@ -239,7 +255,45 @@ NewPositionalVariantOther.test('submitting the filled out form shows the created
 
   await submitAndWaitForView(context);
   await waitFor(() => expect(args.onRequestSpy).toHaveBeenCalledWith('POST', '/api/positionalvariants', expect.objectContaining({
-    '@class': 'PositionalVariant',
+    break1Start: {
+      '@class': 'GenomicPosition',
+      pos: '10',
+    },
+    type: '#111:333',
+    reference1: '#21:1',
+  })));
+
+  await expect(canvas.findByText('deletion (#111:333)')).resolves.toBeInTheDocument();
+  await expect(canvas.findByText('KRAS (#21:1)')).resolves.toBeInTheDocument();
+  await waitFor(() => {
+    expect(getPositions(canvas).map((input) => input.value)).toEqual(['10']);
+  });
+});
+
+export const NewPositionalVariantOtherSecondBreakpoint = NewPositionalVariantOther.extend({
+  play: async (context) => {
+    await NewPositionalVariantOther.play?.(context);
+    const { canvas, userEvent, step } = context;
+    await hasFinishedLoading({ canvas, step });
+    await userEvent.click(await canvas.findByText('Add Breakpoint'));
+    const submitBtn = canvas.getByText('SUBMIT');
+    await expect(canvas.findByText('Second Breakpoint')).resolves.toBeInTheDocument();
+    await expect(submitBtn).toBeDisabled();
+
+    // in order: break1Start, break2Start
+    await waitFor(() => expect(getPositions(canvas)).toHaveLength(2));
+    const positions = getPositions(canvas);
+    await enterText(context, positions[1], '15');
+
+    await waitFor(() => expect(submitBtn).toBeEnabled());
+  },
+});
+
+NewPositionalVariantOtherSecondBreakpoint.test('submitting the filled out form shows the created variant with the entered values', async (context) => {
+  const { canvas, args } = context;
+
+  await submitAndWaitForView(context);
+  await waitFor(() => expect(args.onRequestSpy).toHaveBeenCalledWith('POST', '/api/positionalvariants', expect.objectContaining({
     break1Start: {
       '@class': 'GenomicPosition',
       pos: '10',
@@ -257,6 +311,15 @@ NewPositionalVariantOther.test('submitting the filled out form shows the created
   await waitFor(() => {
     expect(getPositions(canvas).map((input) => input.value)).toEqual(['10', '15']);
   });
+});
+
+NewPositionalVariantOtherSecondBreakpoint.test('can remove 2nd breakpoint', async (context) => {
+  const { canvas, userEvent } = context;
+  await userEvent.click(await canvas.findByText('Remove Breakpoint'));
+  await expect(canvas.queryByText('Second Breakpoint')).not.toBeInTheDocument();
+  await expect(canvas.findByText('Add Breakpoint')).resolves.toBeInTheDocument();
+  const submitBtn = canvas.getByText('SUBMIT');
+  await expect(submitBtn).toBeEnabled();
 });
 
 const STATEMENT_LINKABLE_RECORDS = [
@@ -288,8 +351,8 @@ export const NewStatement = meta.story({
 
         return STATEMENT_LINKABLE_RECORDS;
       }),
-      ...mockCreate('/api/statements', '#111:111', STATEMENT_LINKABLE_RECORDS, args.onRequestSpy),
-      ...mockCreate('/api/positionalvariants', '#50:1', [...VOCABULARY, ...FEATURES], args.onRequestSpy),
+      ...mockCreate('/api/statements', { '@class': 'Statement', '@rid': '#111:111' }, STATEMENT_LINKABLE_RECORDS, args.onRequestSpy),
+      ...mockCreate('/api/positionalvariants', { '@class': 'PositionalVariant', '@rid': '#50:1' }, [...VOCABULARY, ...FEATURES], args.onRequestSpy),
     );
   },
 });
@@ -307,20 +370,17 @@ NewStatement.test('creates a positional variant in a dialog and appends it to co
   await selectOption(dialogCanvas, userEvent, /^type/i, /^deletion/i);
   const [reference1] = await dialogCanvas.findAllByLabelText(/^reference/i);
   await selectRecord(context, reference1, 'KRAS', 'KRAS (#21:1)');
-  await waitFor(() => expect(getPositions(dialogCanvas)).toHaveLength(2));
+  await waitFor(() => expect(getPositions(dialogCanvas)).toHaveLength(1));
   const positions = getPositions(dialogCanvas);
   await enterText(context, positions[0], '10');
-  await enterText(context, positions[1], '15');
   const variantSubmit = dialogCanvas.getByText('SUBMIT');
   await waitFor(() => expect(variantSubmit).toBeEnabled());
   await userEvent.click(variantSubmit);
 
   await waitFor(() => expect(args.onRequestSpy).toHaveBeenCalledWith('POST', '/api/positionalvariants', expect.objectContaining({
-    '@class': 'PositionalVariant',
     type: '#111:333',
     reference1: '#21:1',
     break1Start: { '@class': 'GenomicPosition', pos: '10' },
-    break2Start: { '@class': 'GenomicPosition', pos: '15' },
   })));
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   await expect(canvas.findByText('PositionalVariant (#50:1)')).resolves.toBeInTheDocument();
@@ -365,7 +425,6 @@ NewStatement.test('on submit sets reviewStatus as initial and adds empty review 
       '#12:23',
     ],
     displayNameTemplate: '{subject} is {relevance} ({evidence})',
-    '@class': 'Statement',
     reviewStatus: 'initial',
     reviews: [
       {
